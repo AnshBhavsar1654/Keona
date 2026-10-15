@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Keona Beauty Salon — design tokens
+   Warm ivory ground, espresso ink, plum accent, blush + taupe support.
+   Every component references these tokens only.
+   ========================================================================== */
+
+@theme {
+  /* --- Colour ------------------------------------------------------------ */
+  --color-paper: #f8f2eb; /* page ground: warm ivory */
+  --color-cream: #fcf9f5;
+  --color-sand: #efe4d8;
+  --color-linen: #e5dbd0;
+  --color-blush: #e8cbc1;
+  --color-blush-deep: #d8a99d;
+  --color-rose: #c58b7f;
+  --color-taupe: #9c8c7e; /* decoration only — never used for text */
+  --color-stone: #584b42; /* secondary ink — 7.4:1 on paper */
+  --color-espresso: #2b201d; /* primary ink */
+  --color-plum: #5d2f45; /* accent */
+  --color-plum-deep: #432030;
+  --color-wine: #341a26;
+
+  /* --- Type families (wired to next/font) -------------------------------- */
+  --font-serif: var(--font-display), ui-serif, Georgia, serif;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+
+  /* --- Fluid type scale --------------------------------------------------
+     A short scale: display, headline, title, lede, body (16px default) and
+     small (13px). Readable text never drops below 13px. */
+  --text-display: clamp(1.9rem, -0.8rem + 8.6vw, 5rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.02em;
+  --text-headline: clamp(1.75rem, 1.15rem + 2.6vw, 3.25rem);
+  --text-headline--line-height: 1.04;
+  --text-headline--letter-spacing: -0.015em;
+  --text-title: 1.5rem;
+  --text-title--line-height: 1.2;
+  --text-lede: 1.125rem;
+  --text-lede--line-height: 1.6;
+  --text-small: 0.8125rem;
+  --text-small--line-height: 1.5;
+
+  /* --- Motion ------------------------------------------------------------ */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-rise: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Above-the-fold entrance. Pure CSS so the hero (and its LCP image) paints
+   without waiting for JavaScript. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+/* Layered so Tailwind utilities (e.g. `font-sans` on a heading, `hidden` on an
+   svg) always win over these defaults. */
+@layer base {
+  * {
+    min-width: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Anchor offset for the fixed header lives on each section (scroll-mt-28);
+       a scroll-padding here as well would double it. */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    /* Neutralise scroll reveals and CSS entrances for reduced-motion visitors. */
+    [data-reveal] {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .animate-rise,
+    .animate-marquee {
+      animation: none;
+    }
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-espresso);
+    font-family: var(--font-sans);
+    font-feature-settings: "kern", "liga", "calt";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-plum);
+    color: var(--color-cream);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-plum);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  img,
+  svg {
+    display: block;
+  }
+}
+
+/* ==========================================================================
+   Layout + type utilities
+   ========================================================================== */
+
+@utility shell {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 4.5rem);
+}
+
+@utility shell-narrow {
+  width: 100%;
+  max-width: 60rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 4.5rem);
+}
+
+@utility serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
