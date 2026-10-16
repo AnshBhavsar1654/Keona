@@ -9,6 +9,9 @@
  * This script keys that field to transparency, trims the lockup, cuts the
  * round emblem and a tight horizontal lockup for the header, and builds a
  * reversed (light) variant for the dark footer — then writes the app icons.
+ * The icon puts the light mark on a solid plum square: the emblem is fine
+ * line art, so at 16px it averages away on any light ground and only the
+ * tile carries the silhouette.
  * Everything is generated from the one source file, so re-running it after
  * the artwork changes is all that is needed.
  *
@@ -37,7 +40,7 @@ const LOCKUP = { markH: 250, wordH: 214, gap: 78 }; // header composition
 const CREAM = [252, 249, 245];
 const GOLD = [226, 190, 138];
 const PLUM = [93, 47, 69];
-const ICON = { ground: { r: PLUM[0], g: PLUM[1], b: PLUM[2], alpha: 1 }, inset: 0.14 };
+const ICON = { ground: { r: PLUM[0], g: PLUM[1], b: PLUM[2], alpha: 1 }, inset: 0.06 };
 
 /* --- Load the source and key the white field to transparency --------------- */
 const { data: src, info } = await sharp(SRC).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -138,7 +141,7 @@ async function composeLockup(mark, word, { markH, wordH, gap }, file) {
     .toFile(file);
 }
 
-/** App icon: a solid ground with the emblem centred. */
+/** App icon: the light mark centred on a solid square. */
 async function composeIcon(mark, background, size, inset, file) {
   const inner = Math.round(size * (1 - 2 * inset));
   const markPng = await sharp(mark.data, { raw: { width: mark.width, height: mark.height, channels: 4 } })
@@ -167,7 +170,7 @@ await Promise.all([
   toPng(markReversed, path.join(IMG, "logo-mark-light.png")),
   composeLockup(mark, word, LOCKUP, path.join(IMG, "logo-horizontal.png")),
   composeLockup(markReversed, wordReversed, LOCKUP, path.join(IMG, "logo-horizontal-light.png")),
-  // Browser tab + home-screen icons: the round emblem, reversed, on plum.
+  // Browser tab + home-screen icons: the light mark on a plum square.
   composeIcon(markReversed, ICON.ground, 512, ICON.inset, path.join(APP, "icon.png")),
   composeIcon(markReversed, ICON.ground, 180, ICON.inset, path.join(APP, "apple-icon.png")),
 ]);

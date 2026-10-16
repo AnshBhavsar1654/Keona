@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight, Clock, MapPin, Phone } from "lucide-react";
+import { ArrowRight, MapPin, Phone } from "lucide-react";
 import { booking, business } from "@/content/site";
 
 /** Staggered CSS entrance — no JS, so the hero (and its LCP image) paints immediately. */
@@ -15,8 +15,8 @@ export function Hero() {
         </h1>
 
         <div className="mt-10 grid gap-y-12 lg:mt-16 lg:grid-cols-12 lg:gap-x-12">
-          {/* ---- Copy column: stretches to the image's height, so the
-              contact details sit on the image's baseline on wide screens. ---- */}
+          {/* ---- Copy column: stretches to the image's height, so the phone
+              link sits on the image's baseline on wide screens. ---- */}
           <div className="flex flex-col lg:col-span-5">
             <p {...rise(0.08)} className="animate-rise max-w-[38ch] text-lede text-stone">
               {business.shortDescription}
@@ -38,6 +38,8 @@ export function Hero() {
               </a>
             </div>
 
+            {/* Two contact facts above the fold: the phone and where the
+                studio is. Hours are stated once, in Contact and the footer. */}
             <ul {...rise(0.24)} className="animate-rise mt-10 flex flex-col gap-3 text-base lg:mt-auto lg:pt-16">
               <li className="flex items-center gap-3">
                 <Phone className="h-4 w-4 shrink-0 text-rose" aria-hidden />
@@ -47,35 +49,24 @@ export function Hero() {
                 </a>
               </li>
               <li className="flex items-center gap-3 text-stone">
-                <Clock className="h-4 w-4 shrink-0 text-rose" aria-hidden />
-                {business.hours.summary}
-              </li>
-              <li className="flex items-center gap-3 text-stone">
                 <MapPin className="h-4 w-4 shrink-0 text-rose" aria-hidden />
                 {business.address.line3}, {business.address.city}
               </li>
             </ul>
           </div>
 
-          {/* ---- Image column: an editorial crop with one offset detail ---- */}
+          {/* ---- Image column ---- */}
           <div {...rise(0.12)} className="animate-rise lg:col-span-6 lg:col-start-7">
-            <figure className="relative ml-auto w-full max-w-[32rem] lg:max-w-none">
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.75rem] lg:aspect-auto lg:h-[32rem]">
-                <Image
-                  src="/images/hero-nails.webp"
-                  alt="A nail technician painting fine detail onto a client's nails"
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 45vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-
-              {/* Offset detail image (decorative — the same subject as the main frame). */}
-              <div className="absolute -bottom-7 -left-7 hidden aspect-square w-[9rem] overflow-hidden rounded-2xl border-[6px] border-paper sm:block lg:w-[11rem]">
-                <Image src="/images/work-nails-1.webp" alt="" fill sizes="176px" className="object-cover" />
-              </div>
-            </figure>
+            <div className="relative ml-auto aspect-[4/5] w-full max-w-[32rem] overflow-hidden rounded-[1.75rem] lg:aspect-auto lg:h-[32rem] lg:max-w-none">
+              <Image
+                src="/images/hero-nails.webp"
+                alt="A nail technician painting fine detail onto a client's nails"
+                fill
+                priority
+                sizes="(min-width: 1024px) 45vw, 100vw"
+                className="object-cover"
+              />
+            </div>
           </div>
         </div>
       </div>

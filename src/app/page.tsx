@@ -1,6 +1,5 @@
 import { SiteHeader } from "@/components/site-header";
 import { Hero } from "@/components/hero";
-import { MarqueeStrip } from "@/components/marquee-strip";
 import { Services } from "@/components/services";
 import { Gallery } from "@/components/gallery";
 import { About } from "@/components/about";
@@ -23,7 +22,6 @@ export default function HomePage() {
 
       <main id="main">
         <Hero />
-        <MarqueeStrip />
         <Services />
         <Gallery />
         <About />

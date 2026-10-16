@@ -5,14 +5,8 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Reveal } from "@/components/reveal";
-import { galleryItems, galleryMeta, type GalleryCategory, type GalleryItem } from "@/content/site";
+import { galleryItems, galleryMeta, type GalleryCategory } from "@/content/site";
 import { cn } from "@/lib/utils";
-
-const spanClasses: Record<GalleryItem["span"], string> = {
-  tall: "row-span-2",
-  square: "row-span-1",
-  wide: "col-span-2 row-span-1",
-};
 
 type Filter = "All" | GalleryCategory;
 
@@ -136,10 +130,10 @@ export function Gallery() {
           initial={filtered ? { opacity: 0 } : false}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.35 }}
-          className="mt-8 grid auto-rows-[10rem] grid-flow-dense grid-cols-2 gap-3 md:auto-rows-[12.5rem] md:grid-cols-4 md:gap-4 lg:auto-rows-[15rem] lg:gap-5"
+          className="mt-8 grid auto-rows-[11rem] grid-cols-2 gap-3 md:auto-rows-[15rem] md:grid-cols-4 md:gap-4 lg:auto-rows-[18rem] lg:gap-5"
         >
           {visible.map((item, index) => (
-            <li key={item.src} className={cn("min-h-0", spanClasses[item.span])}>
+            <li key={item.src} className="min-h-0">
               <button
                 type="button"
                 onClick={(event) => open(index, event.currentTarget)}

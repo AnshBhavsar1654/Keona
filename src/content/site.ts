@@ -230,8 +230,6 @@ export interface GalleryItem {
   src: string;
   alt: string;
   category: GalleryCategory;
-  /** Editorial mosaic weight. */
-  span: "tall" | "square" | "wide";
 }
 
 /**
@@ -239,16 +237,15 @@ export interface GalleryItem {
  * alt text describes what is in the photo and never claims it is Keona's
  * work. Replace each with the salon's own photograph and update its alt text.
  *
- * Six items fill the 4-column desktop mosaic exactly: tall, square, square,
- * tall, square, square.
+ * No photograph appears twice on the page: `hero-nails.webp` is the hero
+ * frame and `work-nails-2.jpg` is the one beside the About copy, so neither
+ * is repeated here.
  */
 export const galleryItems: GalleryItem[] = [
-  { src: "/images/work-nails-1.webp", alt: "A gloved nail technician shaping an extension on a nail form", category: "Nails", span: "tall" },
-  { src: "/images/work-hair.webp", alt: "A stylist pinning a curled bridal updo, in black and white", category: "Bridal", span: "square" },
-  { src: "/images/work-makeup.jpg", alt: "A makeup brush resting on a palette of blush and rose shades", category: "Bridal", span: "square" },
-  { src: "/images/hero-nails.webp", alt: "A nail technician painting fine detail onto a client's nails", category: "Nails", span: "tall" },
-  { src: "/images/work-nails-2.jpg", alt: "Rows of coral and pink nail polish bottles", category: "Nails", span: "square" },
-  { src: "/images/work-skin.jpg", alt: "A smiling woman in a towel with a dab of face cream on her cheek", category: "Skin", span: "square" },
+  { src: "/images/work-nails-1.webp", alt: "A gloved nail technician shaping an extension on a nail form", category: "Nails" },
+  { src: "/images/work-hair.webp", alt: "A stylist pinning a curled bridal updo, in black and white", category: "Bridal" },
+  { src: "/images/work-makeup.jpg", alt: "A makeup brush resting on a palette of blush and rose shades", category: "Bridal" },
+  { src: "/images/work-skin.jpg", alt: "A smiling woman in a towel with a dab of face cream on her cheek", category: "Skin" },
 ];
 
 /** Set `placeholders: false` once the salon's own photography is in. */

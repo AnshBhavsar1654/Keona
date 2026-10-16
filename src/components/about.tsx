@@ -18,38 +18,30 @@ export function About() {
           </div>
         </Reveal>
 
-        <div className="lg:col-span-6 lg:col-start-7 lg:flex lg:flex-col lg:pt-4">
+        <div className="lg:col-span-6 lg:col-start-7 lg:flex lg:flex-col lg:justify-center lg:pt-4">
           <Reveal>
             <h2 id="about-heading" className="max-w-[20ch] text-headline text-espresso">
               A studio built around the detail.
             </h2>
           </Reveal>
 
+          {/* Voice, not facts: everything factual about the studio is stated
+              once, where it belongs — the intro in the hero, the treatments in
+              Services, the address and hours in Contact and the footer. */}
           <Reveal delay={0.1}>
-            <div className="mt-7 space-y-5 text-base leading-relaxed text-stone">
-              <p>
-                {business.name} is a beauty studio at Ayunum Greens on SMVS Road, Randesan, in Gandhinagar — open
-                every day of the week. Hair, skin, nails and bridal are all looked after under one roof.
-              </p>
-              <p>
-                The studio covers hair — cuts, styling, colouring and highlights — alongside facials and clean-ups,
-                nail extensions and nail art, and bridal looks for the big day.
-              </p>
-              <p>
-                Its own promise sums up the approach: luxury beauty, effortless confidence — and a finish you feel as
-                good about as it looks.
-              </p>
-            </div>
+            <p className="mt-7 max-w-[46ch] text-base leading-relaxed text-stone">
+              {business.wordmark} is measured the same way every time — by how the work looks when you leave, and how
+              it feels a week later.
+            </p>
           </Reveal>
 
           <Reveal delay={0.18}>
-            <blockquote className="mt-9 border-l border-rose/60 pl-6">
-              <p className="serif-italic text-title text-plum">&ldquo;{business.promise}&rdquo;</p>
-            </blockquote>
-          </Reveal>
-
-          <Reveal delay={0.24} className="lg:mt-auto">
-            <p className="mt-10 text-sm text-stone">{business.specialities.join(" · ")}</p>
+            <figure className="mt-10 border-l border-rose/60 pl-6">
+              <blockquote>
+                <p className="serif-italic text-title text-plum">&ldquo;{business.promise}&rdquo;</p>
+              </blockquote>
+              <figcaption className="mt-3 text-small text-stone">The studio&rsquo;s own words</figcaption>
+            </figure>
           </Reveal>
         </div>
       </div>

@@ -34,7 +34,7 @@ is sourced; anything unconfirmed is listed at the bottom of this file.
 | Styling | Tailwind CSS v4 (`@theme` tokens, no config file) |
 | Icons | Lucide React |
 | Logo | `scripts/build-logo.mjs` (sharp) → transparent PNGs in `public/images` |
-| Motion | Motion for React (scroll reveals) + CSS keyframes (hero, marquee) |
+| Motion | Motion for React (scroll reveals) + CSS keyframes (hero entrance) |
 | Fonts | `next/font` — Fraunces (display serif) + Jost (sans) |
 | Images | `next/image`, local files only |
 | Hosting | Vercel |
@@ -90,6 +90,23 @@ npm run build && npm start       # or: bun run build && bun start
 hard-code an address, phone number, price or claim — they read from there. To change wording,
 hours, services, the gallery or the reviews, edit that file.
 
+Each fact has one home on the page, and it is not repeated anywhere else — don't reintroduce a
+second copy when editing. The one deliberate exception is the contact block: stated in full in
+Contact, repeated as a footer NAP, and previewed as the phone + address pair in the hero.
+
+| Fact | Stated in |
+| --- | --- |
+| Studio introduction | Hero lede (`business.shortDescription`) |
+| Phone and address | Hero (above the fold), then in full in Contact — plus the NAP repeat in the footer |
+| Hours | Contact, summarised in the footer |
+| Instagram handle | Contact, footer |
+| Treatments and the price note | Services |
+| Rating and review extracts | Reviews |
+| Logo, tagline, promise | Masthead/footer artwork; the promise is quoted once, in About |
+
+There is no scrolling brand marquee: it only restated the tagline, the specialities and the
+promise, all of which already have a home.
+
 Handy switches in the same file:
 
 - `booking.whatsapp` — set to a digits-only international number (e.g. `"919274829140"`) and a
@@ -113,6 +130,8 @@ and listed, with author and licence, on the `/credits` route.
 - To replace an image: drop the new file into `public/images/`, update its entry in
   `galleryItems` (`src/content/site.ts`), and write honest `alt` text that describes the photo.
   Remove the matching row from `IMAGE_CREDITS.md` / `image-credits.ts` when its placeholder is gone.
+- No photograph is used twice: the hero frame and the About frame have their own files, so
+  `galleryItems` holds only the four left over. Keep it that way when adding the studio's own work.
 - When every placeholder is replaced, set `galleryMeta.placeholders = false`.
 
 ## Brand & logo
@@ -191,7 +210,7 @@ src/
 │  ├─ icon.png, apple-icon.png
 │  ├─ robots.ts, sitemap.ts
 │  └─ credits/page.tsx      # placeholder-image attributions
-├─ components/              # header, hero, marquee, services, gallery, about,
+├─ components/              # header, hero, services, gallery, about,
 │                           # reviews, visit, footer, mobile bar, wordmark, …
 ├─ content/
 │  ├─ site.ts               # ← all business content lives here

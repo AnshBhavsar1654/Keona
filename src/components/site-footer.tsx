@@ -15,9 +15,7 @@ export function SiteFooter() {
           {/* Identity */}
           <div className="lg:col-span-4">
             <Wordmark variant="stacked" tone="cream" size="lg" />
-            <p className="mt-6 max-w-[30ch] text-base leading-relaxed text-cream/80">
-              {business.tagline} A hair, skin, nails and bridal studio in Randesan, Gandhinagar.
-            </p>
+            <p className="mt-6 max-w-[30ch] text-base leading-relaxed text-cream/80">{business.tagline}</p>
             <a
               href={business.instagram.url}
               target="_blank"
