@@ -39,3 +39,9 @@ then reviewed by hand — the automated first pick is not always right.
 # 3. Remove the entries from src/content/image-credits.ts.
 # 4. Set galleryMeta.placeholders = false in src/content/site.ts.
 ```
+
+## The logo is not a placeholder
+
+`logo.jpg` is the salon's own artwork, so it carries no attribution. The
+`logo*.png` files and the app icons are derived from it by
+`scripts/build-logo.mjs` — see the **Brand & logo** section of the README.

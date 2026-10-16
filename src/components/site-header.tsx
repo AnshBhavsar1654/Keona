@@ -43,7 +43,7 @@ export function SiteHeader() {
     >
       <div className="shell flex h-[4.5rem] items-center justify-between md:h-[5.25rem]">
         <a href="#top" aria-label={`${business.name} — home`} className="shrink-0">
-          <Wordmark />
+          <Wordmark priority alt="" />
         </a>
 
         <nav aria-label="Primary" className="hidden items-center gap-7 md:flex lg:gap-9">

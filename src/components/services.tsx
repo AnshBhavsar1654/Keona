@@ -9,6 +9,11 @@ const icons: Record<ServiceCategory["icon"], LucideIcon> = {
   gem: Gem,
 };
 
+/**
+ * The treatments. On wide screens each category becomes a column of a service
+ * board — icon, name, blurb and a ruled price list — so the width is used
+ * rather than left as empty space next to a stacked list.
+ */
 export function Services() {
   return (
     <section id="services" className="scroll-mt-28">
@@ -26,38 +31,38 @@ export function Services() {
           </div>
         </div>
 
-        <div className="mt-16 space-y-14">
-          {serviceCategories.map((category) => {
+        <div className="mt-14 grid gap-x-14 gap-y-12 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-x-10">
+          {serviceCategories.map((category, index) => {
             const Icon = icons[category.icon];
             return (
-              <article key={category.id} className="grid gap-6 md:grid-cols-12">
-                <Reveal className="md:col-span-4" delay={0.05}>
+              <Reveal key={category.id} className="h-full" delay={index * 0.06}>
+                <article className="flex h-full flex-col">
                   <div className="flex items-center gap-3">
-                    <Icon className="h-4 w-4 text-rose" aria-hidden />
+                    <Icon className="h-4 w-4 shrink-0 text-rose" aria-hidden />
                     <h3 className="font-serif text-title text-espresso">{category.name}</h3>
                   </div>
-                  <p className="mt-3 max-w-[34ch] text-sm leading-relaxed text-stone">{category.blurb}</p>
-                </Reveal>
+                  <p className="mt-3 text-sm leading-relaxed text-stone">{category.blurb}</p>
 
-                <ul className="grid gap-x-12 sm:grid-cols-2 md:col-span-8">
-                  {category.items.map((item) => (
-                    <li
-                      key={item.name}
-                      className="group flex items-baseline justify-between gap-4 py-3.5"
-                    >
-                      <span>
-                        <span className="block text-base text-espresso transition-colors group-hover:text-plum">
-                          {item.name}
+                  <ul className="mt-6 border-t border-linen">
+                    {category.items.map((item) => (
+                      <li
+                        key={item.name}
+                        className="group flex items-baseline justify-between gap-4 border-b border-linen py-3.5"
+                      >
+                        <span className="min-w-0">
+                          <span className="block text-base text-espresso transition-colors group-hover:text-plum">
+                            {item.name}
+                          </span>
+                          {item.note ? <span className="mt-1 block text-sm text-stone">{item.note}</span> : null}
                         </span>
-                        {item.note ? <span className="mt-1 block text-sm text-stone">{item.note}</span> : null}
-                      </span>
-                      <span className="shrink-0 text-right text-small text-stone">
-                        {item.price ?? servicesMeta.priceLabel}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
+                        <span className="shrink-0 text-right text-small text-stone">
+                          {item.price ?? servicesMeta.priceLabel}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              </Reveal>
             );
           })}
         </div>

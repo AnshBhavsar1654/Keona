@@ -18,7 +18,7 @@ export function About() {
           </div>
         </Reveal>
 
-        <div className="lg:col-span-6 lg:col-start-7 lg:pt-4">
+        <div className="lg:col-span-6 lg:col-start-7 lg:flex lg:flex-col lg:pt-4">
           <Reveal>
             <h2 id="about-heading" className="max-w-[20ch] text-headline text-espresso">
               A studio built around the detail.
@@ -48,7 +48,7 @@ export function About() {
             </blockquote>
           </Reveal>
 
-          <Reveal delay={0.24}>
+          <Reveal delay={0.24} className="lg:mt-auto">
             <p className="mt-10 text-sm text-stone">{business.specialities.join(" · ")}</p>
           </Reveal>
         </div>

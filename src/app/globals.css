@@ -149,9 +149,9 @@
 
 @utility shell {
   width: 100%;
-  max-width: 82rem;
+  max-width: 88rem;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 5vw, 4.5rem);
+  padding-inline: clamp(1.25rem, 4.5vw, 5rem);
 }
 
 @utility shell-narrow {

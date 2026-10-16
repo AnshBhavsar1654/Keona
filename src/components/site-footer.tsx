@@ -14,7 +14,7 @@ export function SiteFooter() {
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Identity */}
           <div className="lg:col-span-4">
-            <Wordmark tone="cream" size="lg" />
+            <Wordmark variant="stacked" tone="cream" size="lg" />
             <p className="mt-6 max-w-[30ch] text-base leading-relaxed text-cream/80">
               {business.tagline} A hair, skin, nails and bridal studio in Randesan, Gandhinagar.
             </p>

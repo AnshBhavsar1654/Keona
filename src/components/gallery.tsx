@@ -136,7 +136,7 @@ export function Gallery() {
           initial={filtered ? { opacity: 0 } : false}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.35 }}
-          className="mt-8 grid auto-rows-[10rem] grid-flow-dense grid-cols-2 gap-3 md:auto-rows-[12.5rem] md:grid-cols-4 md:gap-4"
+          className="mt-8 grid auto-rows-[10rem] grid-flow-dense grid-cols-2 gap-3 md:auto-rows-[12.5rem] md:grid-cols-4 md:gap-4 lg:auto-rows-[15rem] lg:gap-5"
         >
           {visible.map((item, index) => (
             <li key={item.src} className={cn("min-h-0", spanClasses[item.span])}>

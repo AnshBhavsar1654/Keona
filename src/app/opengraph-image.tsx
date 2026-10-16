@@ -1,12 +1,23 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 import { business } from "@/content/site";
 
 export const alt = `${business.name} — ${business.tagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+export const runtime = "nodejs";
 
-/** Typographic share card in the brand palette — no stock photography. */
+/** Share card in the brand palette, built around the salon's own logo. */
+
+// The logo is a fixed local asset, so it is read once at module scope.
+const logoData = await readFile(path.join(process.cwd(), "public", "images", "logo.png"), "base64");
+const logoSrc = `data:image/png;base64,${logoData}`;
+
 export default function OpengraphImage() {
+  const logoWidth = 440;
+  const logoHeight = Math.round((logoWidth * business.logo.full.height) / business.logo.full.width);
+
   return new ImageResponse(
     (
       <div
@@ -25,15 +36,22 @@ export default function OpengraphImage() {
         <div style={{ display: "flex", fontSize: 22, letterSpacing: 8, textTransform: "uppercase", color: "#6f6156" }}>
           Randesan · Gandhinagar
         </div>
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 132, lineHeight: 1 }}>{business.wordmark}</div>
-          <div style={{ marginTop: 18, fontSize: 24, letterSpacing: 10, textTransform: "uppercase", color: "#6f6156" }}>
-            {business.wordmarkSuffix}
+
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <div style={{ display: "flex", flexDirection: "column", maxWidth: 560 }}>
+            <div style={{ fontSize: 58, lineHeight: 1.08 }}>Luxury beauty.</div>
+            <div style={{ fontSize: 58, lineHeight: 1.08 }}>Effortless confidence.</div>
+            <div style={{ marginTop: 24, fontSize: 26, color: "#5d2f45", fontStyle: "italic" }}>
+              {business.specialities.join(" · ")}
+            </div>
           </div>
+          {/* eslint-disable-next-line @next/next/no-img-element -- Satori (next/og) needs a plain <img>. */}
+          <img src={logoSrc} width={logoWidth} height={logoHeight} alt="" />
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
-          <div style={{ fontSize: 40, fontStyle: "italic", color: "#5d2f45" }}>{business.tagline}</div>
-          <div style={{ fontSize: 22, color: "#6f6156" }}>{business.specialities.join(" · ")}</div>
+
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", fontSize: 22, color: "#6f6156" }}>
+          <div>{business.hours.summary}</div>
+          <div>{business.instagram.handle}</div>
         </div>
       </div>
     ),

@@ -24,9 +24,27 @@ const placeId = "ChIJD6raIDwrXDkRjaFa4Kxbe0E";
 
 export const business = {
   name: "Keona Beauty Salon",
-  /** Displayed as the header/footer wordmark. */
+  /** Plain-text form of the brand name — used in metadata and alt text. */
   wordmark: "Keona",
   wordmarkSuffix: "Beauty Salon",
+
+  /**
+   * Logo assets, derived from the salon's own artwork by
+   * `scripts/build-logo.mjs` (source: public/images/logo.jpg). The `*Light`
+   * variants are reversed for the dark footer.
+   */
+  logo: {
+    /** Full lockup: emblem · "Keona" · "Skin · Hair · Nails · Bridal". */
+    full: { src: "/images/logo.png", width: 801, height: 630 },
+    fullLight: { src: "/images/logo-light.png", width: 801, height: 630 },
+    /** Emblem + wordmark, without the descriptor line, for the masthead. */
+    horizontal: { src: "/images/logo-horizontal.png", width: 1029, height: 250 },
+    horizontalLight: { src: "/images/logo-horizontal-light.png", width: 1029, height: 250 },
+    /** The round emblem on its own. */
+    mark: { src: "/images/logo-mark.png", width: 356, height: 356 },
+    /** Announced once per page for the brand. */
+    alt: "Keona Beauty Salon — Skin · Hair · Nails · Bridal",
+  },
 
   /** Verbatim from the Instagram bio. */
   tagline: "Luxury Beauty. Effortless Confidence.",
@@ -285,7 +303,7 @@ export const needsConfirmation: string[] = [
   "The full nail menu (e.g. gel polish, manicure, pedicure) and any makeup or lash services — only treatments the salon has named are listed.",
   "Which phone number (if either) is on WhatsApp.",
   "The studio's own photography to replace the placeholders in /public/images.",
-  "A logo file, if one exists (the site uses a typographic wordmark).",
+  "A vector (SVG/EPS) version of the logo — the site currently renders the supplied raster artwork (see `business.logo`).",
   "The production domain (NEXT_PUBLIC_SITE_URL).",
   "Owner / team names and anything they want said about themselves.",
   "Whether opening hours change on holidays or festivals.",

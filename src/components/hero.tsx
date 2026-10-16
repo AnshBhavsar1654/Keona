@@ -15,8 +15,9 @@ export function Hero() {
         </h1>
 
         <div className="mt-10 grid gap-y-12 lg:mt-16 lg:grid-cols-12 lg:gap-x-12">
-          {/* ---- Copy column ---- */}
-          <div className="lg:col-span-5">
+          {/* ---- Copy column: stretches to the image's height, so the
+              contact details sit on the image's baseline on wide screens. ---- */}
+          <div className="flex flex-col lg:col-span-5">
             <p {...rise(0.08)} className="animate-rise max-w-[38ch] text-lede text-stone">
               {business.shortDescription}
             </p>
@@ -37,7 +38,7 @@ export function Hero() {
               </a>
             </div>
 
-            <ul {...rise(0.24)} className="animate-rise mt-10 flex flex-col gap-3 text-[0.95rem]">
+            <ul {...rise(0.24)} className="animate-rise mt-10 flex flex-col gap-3 text-base lg:mt-auto lg:pt-16">
               <li className="flex items-center gap-3">
                 <Phone className="h-4 w-4 shrink-0 text-rose" aria-hidden />
                 <a href={`tel:${booking.phone.tel}`} className="text-espresso transition-colors hover:text-plum">
@@ -59,7 +60,7 @@ export function Hero() {
           {/* ---- Image column: an editorial crop with one offset detail ---- */}
           <div {...rise(0.12)} className="animate-rise lg:col-span-6 lg:col-start-7">
             <figure className="relative ml-auto w-full max-w-[32rem] lg:max-w-none">
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.75rem]">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.75rem] lg:aspect-auto lg:h-[32rem]">
                 <Image
                   src="/images/hero-nails.webp"
                   alt="A nail technician painting fine detail onto a client's nails"

@@ -19,6 +19,7 @@ export function structuredData() {
     description: business.shortDescription,
     slogan: business.tagline,
     url: baseUrl,
+    logo: `${baseUrl}${business.logo.full.src}`,
     // Placeholder stock photos are not the salon's own, so they are not
     // offered to search engines as images of the business.
     ...(galleryMeta.placeholders ? {} : { image: galleryItems.map((item) => `${baseUrl}${item.src}`) }),

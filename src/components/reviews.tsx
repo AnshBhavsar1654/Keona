@@ -11,7 +11,7 @@ export function Reviews() {
   return (
     <section id="reviews" aria-labelledby="reviews-heading" className="scroll-mt-28 bg-sand">
       <div className="shell grid gap-14 py-20 md:py-28 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-4">
+        <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
           <Reveal>
             <h2 id="reviews-heading" className="max-w-[14ch] text-headline text-espresso">
               In our clients&rsquo; words.

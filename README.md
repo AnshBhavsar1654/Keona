@@ -17,6 +17,7 @@ is sourced; anything unconfirmed is listed at the bottom of this file.
 - [Scripts](#scripts)
 - [Editing content](#editing-content)
 - [Photography](#photography)
+- [Brand & logo](#brand--logo)
 - [Accessibility & SEO](#accessibility--seo)
 - [Deployment](#deployment)
 - [Before launch — details to confirm](#before-launch--details-to-confirm)
@@ -32,6 +33,7 @@ is sourced; anything unconfirmed is listed at the bottom of this file.
 | Language | TypeScript (strict) |
 | Styling | Tailwind CSS v4 (`@theme` tokens, no config file) |
 | Icons | Lucide React |
+| Logo | `scripts/build-logo.mjs` (sharp) → transparent PNGs in `public/images` |
 | Motion | Motion for React (scroll reveals) + CSS keyframes (hero, marquee) |
 | Fonts | `next/font` — Fraunces (display serif) + Jost (sans) |
 | Images | `next/image`, local files only |
@@ -80,6 +82,7 @@ npm run build && npm start       # or: bun run build && bun start
 | `lint` | ESLint (`eslint-config-next`) |
 | `typecheck` | `tsc --noEmit` |
 | `images:fetch` | Dev helper — re-download the placeholder photography |
+| `logo:build` | Dev helper — re-derive the logo PNGs from `public/images/logo.jpg` |
 
 ## Editing content
 
@@ -111,6 +114,29 @@ and listed, with author and licence, on the `/credits` route.
   `galleryItems` (`src/content/site.ts`), and write honest `alt` text that describes the photo.
   Remove the matching row from `IMAGE_CREDITS.md` / `image-credits.ts` when its placeholder is gone.
 - When every placeholder is replaced, set `galleryMeta.placeholders = false`.
+
+## Brand & logo
+
+The salon's logo is supplied as `public/images/logo.jpg`: a stacked lockup —
+the round emblem, the "Keona" wordmark and the "Skin · Hair · Nails · Bridal"
+line — sitting on a plain field, so it cannot be dropped onto the site as-is.
+`npm run logo:build` (`scripts/build-logo.mjs`) keys that field to transparency
+and derives every asset the site uses, so the source artwork stays the single
+point of truth:
+
+| Asset (in `public/images`) | Where it appears |
+| --- | --- |
+| `logo-horizontal(.png)` | the masthead — header and credits header |
+| `logo.png` | Open Graph share card; `logo` in the `schema.org` data |
+| `logo-light.png` | the footer's dark ground (reversed) |
+| `logo-mark.png` / `logo-mark-light.png` | the round emblem on its own |
+| `src/app/icon.png`, `src/app/apple-icon.png` | browser tab + home-screen icons |
+
+Paths, intrinsic sizes and alt text are declared once in `business.logo`
+([`src/content/site.ts`](src/content/site.ts)) and rendered by
+[`src/components/wordmark.tsx`](src/components/wordmark.tsx). To change the
+logo, replace `logo.jpg` and re-run `npm run logo:build`; once a vector (SVG)
+lockup exists, swap the PNGs for it.
 
 ## Accessibility & SEO
 
@@ -148,7 +174,7 @@ omitted until confirmed. (Also mirrored in `needsConfirmation` in `src/content/s
    lash services. Only treatments the salon has itself named are listed.
 4. **Which phone number (if either) is on WhatsApp.**
 5. **The studio's own photography** to replace the placeholders.
-6. **A logo file**, if one exists (the site uses a typographic wordmark).
+6. **A vector (SVG/EPS) version of the logo** — the site renders the supplied raster artwork.
 7. **The production domain** (`NEXT_PUBLIC_SITE_URL`).
 8. **Owner / team names** and anything they want said about themselves.
 9. **Whether opening hours change on holidays and festivals.**
@@ -161,17 +187,18 @@ src/
 │  ├─ layout.tsx            # fonts, metadata, JSON-LD
 │  ├─ page.tsx              # composes the sections
 │  ├─ globals.css           # design tokens + base styles + utilities
-│  ├─ opengraph-image.tsx   # generated social share card
-│  ├─ icon.svg, robots.ts, sitemap.ts
+│  ├─ opengraph-image.tsx   # generated social share card (uses the logo)
+│  ├─ icon.png, apple-icon.png
+│  ├─ robots.ts, sitemap.ts
 │  └─ credits/page.tsx      # placeholder-image attributions
 ├─ components/              # header, hero, marquee, services, gallery, about,
-│                           # reviews, visit, footer, mobile bar, reveal helpers
+│                           # reviews, visit, footer, mobile bar, wordmark, …
 ├─ content/
 │  ├─ site.ts               # ← all business content lives here
 │  └─ image-credits.ts
 └─ lib/                     # fonts, structured-data, utils
-public/images/              # the placeholder photography
-scripts/                    # dev-only image helpers
+public/images/              # the placeholder photography + derived logo assets
+scripts/                    # dev-only helpers (images:fetch, logo:build)
 ```
 
 ---

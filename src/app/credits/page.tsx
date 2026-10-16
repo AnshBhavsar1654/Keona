@@ -18,7 +18,7 @@ export default function CreditsPage() {
       <header>
         <div className="shell flex h-[4.5rem] items-center justify-between">
           <Link href="/" aria-label={`${business.name} — home`}>
-            <Wordmark />
+            <Wordmark alt="" />
           </Link>
           <Link
             href="/"
