@@ -43,22 +43,37 @@ export function Reviews() {
           </Reveal>
         </div>
 
-        <ul className="grid gap-4 lg:col-span-7 lg:col-start-6">
-          {reviews.highlights.map((quote, index) => (
-            <li key={quote}>
-              <Reveal delay={index * 0.08}>
-                <figure className="rounded-3xl border border-linen bg-cream p-6 md:p-8">
-                  <QuotesIcon weight="fill" className="h-6 w-6 text-blush-deep" aria-hidden />
-                  <blockquote className="mt-4">
-                    <p className="title-1 text-espresso">{quote}</p>
-                  </blockquote>
-                  <figcaption className="caption-2 mt-4 flex items-center gap-2 text-stone">
+        {/* Two-column masonry so reviews of different lengths pack tightly. */}
+        <ul className="gap-4 md:columns-2 lg:col-span-8 lg:col-start-5">
+          {reviews.items.map((review, index) => (
+            <li key={review.author} className="mb-4 break-inside-avoid">
+              <Reveal delay={(index % 2) * 0.08}>
+                <figure className="rounded-3xl border border-linen bg-cream p-6">
+                  <div className="flex items-center justify-between gap-4">
                     <span aria-hidden className="flex gap-0.5 text-plum">
                       {Array.from({ length: 5 }, (_, star) => (
-                        <StarIcon key={star} weight="fill" className="h-3 w-3" />
+                        <StarIcon key={star} weight="fill" className="h-4 w-4" />
                       ))}
                     </span>
-                    Google review
+                    <span className="sr-only">Rated 5 out of 5.</span>
+                    <QuotesIcon weight="fill" className="h-6 w-6 text-blush-deep" aria-hidden />
+                  </div>
+                  <blockquote className="mt-4">
+                    <p className="body-3 text-espresso">{review.quote}</p>
+                  </blockquote>
+                  <figcaption className="mt-6 flex items-center gap-3">
+                    <span
+                      aria-hidden
+                      className="title-4 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blush/60 text-plum"
+                    >
+                      {review.author.charAt(0)}
+                    </span>
+                    <span className="flex flex-col">
+                      <span className="title-4 text-espresso">{review.author}</span>
+                      <span className="caption-5 text-stone">
+                        {review.service} · Google review
+                      </span>
+                    </span>
                   </figcaption>
                 </figure>
               </Reveal>

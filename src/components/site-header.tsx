@@ -77,7 +77,7 @@ export function SiteHeader() {
             padding, so inner controls take 8px (nested radius rule). */}
         <div
           className={cn(
-            "relative z-10 mx-auto flex items-center justify-between gap-4 rounded-2xl border p-2 pl-3 backdrop-blur-md transition-[background-color,border-color] duration-500 md:w-fit md:gap-6",
+            "relative z-10 mx-auto flex items-center justify-between gap-4 rounded-2xl border p-2 pl-3 backdrop-blur-md transition-[background-color,border-color] duration-500 lg:w-fit lg:gap-6",
             scrolled || open ? "border-linen bg-cream/90 shadow-lg shadow-espresso/5" : "border-linen/60 bg-cream/60",
           )}
         >
@@ -85,7 +85,7 @@ export function SiteHeader() {
             <Wordmark priority alt="" size="sm" />
           </a>
 
-          <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+          <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
             {nav.map((item) => {
               const isCurrent = current === item.href;
               return (
@@ -106,7 +106,7 @@ export function SiteHeader() {
 
           <a
             href="#contact"
-            className="button-sm hidden min-h-10 items-center rounded-lg bg-espresso px-3 py-2 text-cream transition-[background-color,transform] duration-300 hover:bg-plum active:scale-[0.98] md:inline-flex"
+            className="button-sm hidden min-h-10 items-center rounded-lg bg-espresso px-3 py-2 text-cream transition-[background-color,transform] duration-300 hover:bg-plum active:scale-[0.98] lg:inline-flex"
           >
             {booking.primaryLabel}
           </a>
@@ -117,7 +117,7 @@ export function SiteHeader() {
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-espresso transition-colors duration-300 hover:bg-espresso/5 md:hidden"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-espresso transition-colors duration-300 hover:bg-espresso/5 lg:hidden"
           >
             {/* Two bars that rotate into a cross, so the icon never swaps out. */}
             <span aria-hidden className="relative block h-3 w-5">
@@ -148,7 +148,7 @@ export function SiteHeader() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: EASE }}
-            className="fixed inset-0 bg-paper/95 backdrop-blur-xl md:hidden"
+            className="fixed inset-0 bg-paper/95 backdrop-blur-xl lg:hidden"
           >
             <nav aria-label="Mobile" className="shell flex h-full flex-col pb-8 pt-24">
               <ul className="flex flex-col">

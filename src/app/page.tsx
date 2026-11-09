@@ -1,6 +1,7 @@
 import { SiteHeader } from "@/components/site-header";
 import { Hero } from "@/components/hero";
 import { Services } from "@/components/services";
+import { Pricing } from "@/components/pricing";
 import { About } from "@/components/about";
 import { Gallery } from "@/components/gallery";
 import { Reviews } from "@/components/reviews";
@@ -12,7 +13,7 @@ import { MobileBookingBar } from "@/components/mobile-booking-bar";
 
 /**
  * One page, one action: book an appointment. Hero (offer + proof) →
- * services (what you get) → tagline moment → the work → proof → how
+ * services (what you get) → prices → tagline moment → the work → proof → how
  * booking works → objections (FAQ) → the same booking action, made concrete.
  */
 export default function HomePage() {
@@ -30,6 +31,7 @@ export default function HomePage() {
       <main id="main">
         <Hero />
         <Services />
+        <Pricing />
         <About />
         <Gallery />
         <Reviews />

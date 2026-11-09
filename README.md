@@ -189,13 +189,14 @@ omitted until confirmed. (Also mirrored in `needsConfirmation` in `src/content/s
    Google lists "Shop-3, Ayunam Greens, near Raysan Road, Kudasan, Gandhinagar 382426". Choose one
    and use it everywhere.
 2. **Prices and treatment durations** — currently "Price on request".
-3. **The full service menu** — the nail list (gel polish, manicure, pedicure?), plus any makeup or
-   lash services. Only treatments the salon has itself named are listed.
+3. **The full service menu** — items with `source: "google-review"` (manicure, pedicure, hair spa,
+   chemical treatments, waxing, threading, makeup) come from client reviews, not the salon. Confirm
+   each, and add anything missing (gel polish, lashes).
 4. **Which phone number (if either) is on WhatsApp.**
 5. **The studio's own photography** to replace the placeholders.
 6. **A vector (SVG/EPS) version of the logo** — the site renders the supplied raster artwork.
 7. **The production domain** (`NEXT_PUBLIC_SITE_URL`).
-8. **Owner / team names** and anything they want said about themselves.
+8. **Owner names**: "Komal and Kosha" come from a Google review. Confirm the spelling and anything they want said about themselves.
 9. **Whether opening hours change on holidays and festivals.**
 
 ## Project structure

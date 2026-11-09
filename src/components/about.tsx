@@ -24,6 +24,10 @@ export function About() {
               "and how it feels a week later.",
             ]}
           />
+          <p className="body-7 mt-8 max-w-[52ch] text-stone">
+            {business.wordmark} is run by {business.owners.join(" and ")}, with a team clients describe as warm,
+            professional and happy to take the time to understand what you want.
+          </p>
         </div>
 
         <Reveal className="lg:col-span-4 lg:col-start-9">
