@@ -41,7 +41,7 @@ export default function OpengraphImage() {
           <div style={{ display: "flex", flexDirection: "column", maxWidth: 560 }}>
             <div style={{ fontSize: 58, lineHeight: 1.08 }}>Luxury beauty.</div>
             <div style={{ fontSize: 58, lineHeight: 1.08 }}>Effortless confidence.</div>
-            <div style={{ marginTop: 24, fontSize: 26, color: "#5d2f45", fontStyle: "italic" }}>
+            <div style={{ marginTop: 24, fontSize: 26, color: "#5d2f45" }}>
               {business.specialities.join(" · ")}
             </div>
           </div>

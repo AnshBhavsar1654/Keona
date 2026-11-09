@@ -17,7 +17,7 @@ interface RevealProps {
  * client always render the same markup; reduced-motion visitors and no-JS
  * visitors are handled by `[data-reveal]` rules in globals.css / layout.tsx.
  */
-export function Reveal({ children, delay = 0, y = 22, className }: RevealProps) {
+export function Reveal({ children, delay = 0, y = 32, className }: RevealProps) {
   return (
     <motion.div
       className={className}

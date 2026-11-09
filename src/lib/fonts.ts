@@ -1,20 +1,14 @@
-import { Fraunces, Jost } from "next/font/google";
+import { Manrope } from "next/font/google";
 
 /**
- * Fraunces — a warm, optical-size serif used for all display type.
- * Jost — a clean geometric sans for body, labels and UI.
- * Both are variable fonts, so no explicit weights are requested.
+ * Manrope — the site's single typeface, used for display, body and UI alike.
+ * Variable font, so no explicit weights are requested. Weights in use stay at
+ * 400 to 600 (no ultra bold), and no italics are set anywhere.
  */
-export const display = Fraunces({
+export const sans = Manrope({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-display",
+  variable: "--font-manrope",
 });
 
-export const body = Jost({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-body",
-});
-
-export const fontVariables = `${display.variable} ${body.variable}`;
+export const fontVariables = sans.variable;

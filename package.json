@@ -13,7 +13,7 @@
     "logo:build": "node scripts/build-logo.mjs"
   },
   "dependencies": {
-    "lucide-react": "^1.57.0",
+    "@phosphor-icons/react": "^2.1.10",
     "motion": "^14.3.0",
     "next": "16.4.1",
     "react": "19.3.1",

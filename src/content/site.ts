@@ -57,7 +57,7 @@ export const business = {
 
   /** One-line description used in the hero and metadata. */
   shortDescription:
-    "A hair, skin, nails and bridal studio in Randesan, Gandhinagar — with an eye for the detail that makes a finish feel luxurious.",
+    "A hair, skin, nails and bridal studio in Randesan, Gandhinagar, with an eye for the detail that makes a finish feel luxurious.",
 
   address: {
     /** As written in the salon's own Instagram caption. */
@@ -102,9 +102,9 @@ export const business = {
    * open every day, 10:30 am – 7 pm. 24-hour times feed the structured data.
    */
   hours: {
-    summary: "Open daily, 10:30 am – 7 pm",
+    summary: "Open daily, 10:30 am to 7 pm",
     days: [
-      { days: "Monday – Sunday", time: "10:30 am – 7:00 pm" },
+      { days: "Monday to Sunday", time: "10:30 am to 7:00 pm" },
     ],
     schema: [
       {
@@ -113,7 +113,7 @@ export const business = {
         closes: "19:00",
       },
     ],
-    note: "Hours can change on festivals — a quick call before visiting never hurts.",
+    note: "Hours can change on festivals, so a quick call before visiting never hurts.",
   },
 } as const;
 
@@ -172,7 +172,7 @@ export const serviceCategories: ServiceCategory[] = [
   {
     id: "nails",
     name: "Nails",
-    blurb: "Extensions and hand-finished nail art, built with clean, even shape.",
+    blurb: "Extensions and nail art finished by hand, with a clean and even shape.",
     icon: "gem",
     items: [
       { name: "Nail Extensions", source: "owner-brief" },
@@ -198,7 +198,7 @@ export const serviceCategories: ServiceCategory[] = [
     icon: "droplet",
     items: [
       { name: "Facial", source: "instagram-caption" },
-      { name: "Clean-Up", source: "instagram-caption" },
+      { name: "Clean up", source: "instagram-caption" },
     ],
   },
   {
@@ -251,19 +251,20 @@ export const galleryItems: GalleryItem[] = [
 /** Set `placeholders: false` once the salon's own photography is in. */
 export const galleryMeta = {
   placeholders: true,
-  note: "Preview gallery — placeholder photography, to be replaced with the studio's own work.",
+  note: "Preview gallery: placeholder photography, to be replaced with the studio's own work.",
 };
 
 /**
- * Google reviews, read from the salon's Business Profile on 16 Oct 2026.
+ * Google reviews, read from the salon's Business Profile on 16 Oct 2026
+ * (count updated to 26 on 9 Nov 2026, as reported by the site owner).
  * `highlights` are the short review extracts Google itself surfaces for the
  * listing; Google does not attach reviewer names to them, so none are shown.
  * Update `rating`, `count` and `asOf` periodically.
  */
 export const reviews = {
   rating: 4.9,
-  count: 16,
-  asOf: "October 2026",
+  count: 26,
+  asOf: "November 2026",
   highlights: [
     "Very attentive and warming service and staff.",
     "The ambiance is completely relaxing and clean.",
@@ -272,11 +273,70 @@ export const reviews = {
   url: business.maps.reviewsUrl,
 };
 
+/**
+ * How booking works. Every step restates a verified fact above: the booking
+ * channels (Instagram bio), the "find a time that suits you" line from
+ * `servicesMeta`, and the address and hours from the Business Profile.
+ */
+export const bookingSteps = [
+  {
+    title: "Call or message",
+    body: `Ring ${business.phones[0].label} or send a DM to ${business.instagram.handle}.`,
+  },
+  {
+    title: "Pick your treatment and time",
+    body: "Tell the studio what you would like and find a slot that suits you. Ask about prices here too.",
+  },
+  {
+    title: "Visit the studio",
+    body: `Come to ${business.address.line1}, ${business.address.line3}. Open every day, 10:30 am to 7 pm.`,
+  },
+];
+
+/**
+ * Frequently asked questions. Answers only restate facts already in this
+ * file, so they stay correct when the facts above are updated. Also emitted
+ * as FAQPage structured data (see lib/structured-data.ts).
+ */
+export const faqs: { question: string; answer: string }[] = [
+  {
+    question: "How do I book an appointment?",
+    answer: `Call ${business.phones[0].label} or ${business.phones[1].label}, or message ${business.instagram.handle} on Instagram. There is no online booking form, so a call or a DM is the quickest way in.`,
+  },
+  {
+    question: "What are your opening hours?",
+    answer: `${business.hours.summary}. ${business.hours.note}`,
+  },
+  {
+    question: "Where is the studio?",
+    answer: `${business.address.line1}, ${business.address.line2}, ${business.address.line3}, ${business.address.city} ${business.address.postcode}.`,
+  },
+  {
+    question: "How much do treatments cost?",
+    answer: servicesMeta.note,
+  },
+  {
+    question: "Which treatments do you offer?",
+    answer: `${serviceCategories
+      .map((category) => `${category.name}: ${category.items.map((item) => item.name.toLowerCase()).join(", ")}`)
+      .join(". ")}.`,
+  },
+  {
+    question: "Do you do bridal looks?",
+    answer: "Yes, bridal is one of the studio's four specialities. Call ahead to talk through your day and what you would like, so the look can be planned with you in good time.",
+  },
+  {
+    question: "Where can I see more of your work?",
+    answer: `The studio posts its latest sets and finishes on Instagram at ${business.instagram.handle}.`,
+  },
+];
+
 export const nav = [
   { label: "Services", href: "#services" },
   { label: "Gallery", href: "#gallery" },
   { label: "About", href: "#about" },
   { label: "Reviews", href: "#reviews" },
+  { label: "FAQ", href: "#faq" },
   { label: "Contact", href: "#contact" },
 ];
 

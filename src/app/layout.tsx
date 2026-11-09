@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { fontVariables } from "@/lib/fonts";
-import { structuredData } from "@/lib/structured-data";
+import { faqStructuredData, structuredData } from "@/lib/structured-data";
 import { business, site } from "@/content/site";
 import "./globals.css";
 
 const baseUrl = site.url.replace(/\/$/, "");
 const title = "Keona Beauty Salon — Hair, Skin, Nails & Bridal in Gandhinagar";
-const description = `${business.name} is a hair, skin, nails and bridal studio in Randesan, Gandhinagar, open daily 10:30 am – 7 pm. ${business.tagline} Book on ${business.phones[0].label}.`;
+const description = `${business.name} is a hair, skin, nails and bridal studio in Randesan, Gandhinagar, open daily 10:30 am to 7 pm. ${business.tagline} Book on ${business.phones[0].label}.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
@@ -67,7 +67,7 @@ export default function RootLayout({
       <body className="antialiased">
         <noscript>
           {/* Keep reveal-animated content visible if JavaScript never runs. */}
-          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+          <style>{`[data-reveal],[data-word]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
         {children}
         <script
@@ -75,6 +75,12 @@ export default function RootLayout({
           // Structured data is generated from verified content only.
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(structuredData()).replace(/</g, "\\u003c"),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(faqStructuredData()).replace(/</g, "\\u003c"),
           }}
         />
       </body>

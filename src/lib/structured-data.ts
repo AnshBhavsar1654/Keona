@@ -1,4 +1,4 @@
-import { business, galleryItems, galleryMeta, serviceCategories, site } from "@/content/site";
+import { business, faqs, galleryItems, galleryMeta, serviceCategories, site } from "@/content/site";
 
 /** Absolute base URL for canonical/OG tags. */
 const baseUrl = site.url.replace(/\/$/, "");
@@ -60,5 +60,18 @@ export function structuredData() {
         })),
       })),
     },
+  };
+}
+
+/** FAQPage structured data, mirroring the FAQ section word for word. */
+export function faqStructuredData() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
   };
 }

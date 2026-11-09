@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { CaretLeftIcon, CaretRightIcon, XIcon } from "@phosphor-icons/react";
 import { Reveal } from "@/components/reveal";
 import { galleryItems, galleryMeta, type GalleryCategory } from "@/content/site";
 import { cn } from "@/lib/utils";
@@ -82,18 +82,21 @@ export function Gallery() {
   const active = activeIndex === null ? null : visible[activeIndex];
 
   return (
-    <section id="gallery" className="scroll-mt-28 bg-cream">
-      <div className="shell py-20 md:py-28">
-        <div className="grid gap-6 lg:grid-cols-12">
+    <section id="gallery" aria-labelledby="gallery-heading" className="scroll-mt-24">
+      <div className="shell section-y">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6">
             <Reveal>
-              <h2 className="max-w-[16ch] text-headline text-espresso">The work, up close.</h2>
+              <p className="caption-3 text-plum">Gallery</p>
+              <h2 id="gallery-heading" className="heading-2 mt-3 max-w-[16ch] text-espresso">
+                The work, up close.
+              </h2>
             </Reveal>
           </div>
-          <div className="lg:col-span-5 lg:col-start-8 lg:pt-2">
+          <div className="lg:col-span-5 lg:col-start-8">
             <Reveal delay={0.1}>
-              <p className="max-w-[44ch] text-lede text-stone">
-                Sets, colour and finishes. Tap any image to see it full size — and follow the studio on Instagram for
+              <p className="body-7 max-w-[44ch] text-stone">
+                Sets, colour and finishes. Tap any image to see it full size, and follow the studio on Instagram for
                 the latest work.
               </p>
             </Reveal>
@@ -113,7 +116,7 @@ export function Gallery() {
                   setFiltered(true);
                 }}
                 className={cn(
-                  "min-h-11 rounded-full border px-4 py-2 text-small transition-colors duration-200",
+                  "title-4 min-h-11 rounded-full border px-4 py-2 transition-colors duration-300",
                   pressed
                     ? "border-espresso bg-espresso text-cream"
                     : "border-stone/25 text-stone hover:border-espresso hover:text-espresso",
@@ -129,15 +132,15 @@ export function Gallery() {
           key={filter}
           initial={filtered ? { opacity: 0 } : false}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.35 }}
-          className="mt-8 grid auto-rows-[11rem] grid-cols-2 gap-3 md:auto-rows-[15rem] md:grid-cols-4 md:gap-4 lg:auto-rows-[18rem] lg:gap-5"
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-8 grid auto-rows-[11rem] grid-cols-2 gap-3 md:auto-rows-[15rem] md:grid-cols-4 md:gap-4 lg:auto-rows-[18rem] lg:gap-6"
         >
           {visible.map((item, index) => (
             <li key={item.src} className="min-h-0">
               <button
                 type="button"
                 onClick={(event) => open(index, event.currentTarget)}
-                className="group relative h-full w-full overflow-hidden rounded-xl bg-sand text-left"
+                className="group relative h-full w-full overflow-hidden rounded-2xl bg-sand text-left transition-transform duration-300 active:scale-[0.98]"
                 aria-label={`View larger: ${item.alt}`}
               >
                 <Image
@@ -145,13 +148,13 @@ export function Gallery() {
                   alt=""
                   fill
                   sizes="(min-width: 768px) 25vw, 50vw"
-                  className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
                 />
                 <span
                   aria-hidden
-                  className="absolute inset-x-0 bottom-0 translate-y-2 bg-espresso/70 p-4 text-small leading-snug text-cream opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+                  className="caption-2 absolute inset-x-0 bottom-0 translate-y-2 bg-espresso/75 p-4 text-cream opacity-0 transition-[opacity,transform] duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
                 >
-                  <span className="mb-1 block text-blush">{item.category}</span>
+                  <span className="caption-3 mb-1 block text-blush">{item.category}</span>
                   {item.alt}
                 </span>
               </button>
@@ -160,7 +163,7 @@ export function Gallery() {
         </motion.ul>
 
         {galleryMeta.placeholders ? (
-          <p className="mt-6 max-w-[52ch] text-small text-stone">{galleryMeta.note}</p>
+          <p className="caption-2 mt-6 max-w-[52ch] text-stone">{galleryMeta.note}</p>
         ) : null}
       </div>
 
@@ -174,20 +177,20 @@ export function Gallery() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="fixed inset-0 z-[60] flex items-center justify-center bg-espresso/90 p-4 backdrop-blur-sm md:p-10"
             onClick={close}
           >
             <div className="relative flex max-h-full w-full max-w-4xl flex-col" onClick={(event) => event.stopPropagation()}>
-              <div className="relative aspect-[4/5] max-h-[78dvh] w-full overflow-hidden rounded-xl md:aspect-[4/3]">
+              <div className="relative aspect-[4/5] max-h-[78dvh] w-full overflow-hidden rounded-2xl md:aspect-[4/3]">
                 <Image src={active.src} alt={active.alt} fill sizes="(min-width: 1024px) 60vw, 92vw" className="object-contain" />
               </div>
               <div className="mt-4 flex items-center justify-between gap-4 text-cream">
-                <p className="text-sm">
+                <p className="body-6">
                   <span className="mr-3 text-blush">{active.category}</span>
                   {active.alt}
                 </p>
-                <span aria-hidden className="shrink-0 text-small tabular-nums text-cream/70">
+                <span aria-hidden className="caption-2 shrink-0 tabular-nums text-cream/70">
                   {(activeIndex ?? 0) + 1} / {visible.length}
                 </span>
               </div>
@@ -197,9 +200,9 @@ export function Gallery() {
                 type="button"
                 onClick={close}
                 aria-label="Close image"
-                className="absolute -top-12 right-0 inline-flex h-11 w-11 items-center justify-center rounded-full border border-cream/30 text-cream transition-colors hover:bg-cream hover:text-espresso md:-right-14 md:top-0"
+                className="absolute -top-12 right-0 inline-flex h-11 w-11 items-center justify-center rounded-full border border-cream/30 text-cream transition-colors duration-300 hover:bg-cream hover:text-espresso md:-right-16 md:top-0"
               >
-                <X className="h-5 w-5" aria-hidden />
+                <XIcon className="h-5 w-5" aria-hidden />
               </button>
               {visible.length > 1 ? (
                 <>
@@ -207,17 +210,17 @@ export function Gallery() {
                     type="button"
                     onClick={() => step(-1)}
                     aria-label="Previous image"
-                    className="absolute left-2 top-[40%] inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-espresso/60 text-cream transition-colors hover:bg-espresso"
+                    className="absolute left-2 top-[40%] inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-espresso/60 text-cream transition-colors duration-300 hover:bg-espresso"
                   >
-                    <ChevronLeft className="h-5 w-5" aria-hidden />
+                    <CaretLeftIcon className="h-5 w-5" aria-hidden />
                   </button>
                   <button
                     type="button"
                     onClick={() => step(1)}
                     aria-label="Next image"
-                    className="absolute right-2 top-[40%] inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-espresso/60 text-cream transition-colors hover:bg-espresso"
+                    className="absolute right-2 top-[40%] inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-espresso/60 text-cream transition-colors duration-300 hover:bg-espresso"
                   >
-                    <ChevronRight className="h-5 w-5" aria-hidden />
+                    <CaretRightIcon className="h-5 w-5" aria-hidden />
                   </button>
                 </>
               ) : null}

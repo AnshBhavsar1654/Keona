@@ -1,72 +1,86 @@
 import Image from "next/image";
-import { ArrowRight, MapPin, Phone } from "lucide-react";
-import { booking, business } from "@/content/site";
+import { ArrowRightIcon, MapPinIcon, PhoneIcon, StarIcon } from "@phosphor-icons/react/ssr";
+import { booking, business, reviews } from "@/content/site";
+import { buttonPrimary } from "@/lib/ui";
 
 /** Staggered CSS entrance — no JS, so the hero (and its LCP image) paints immediately. */
 const rise = (delay: number) => ({ style: { animationDelay: `${delay}s` } });
 
+/** The tagline, broken where the thought breaks: one idea per line. */
+const [taglineFirst, taglineSecond] = business.tagline.split(/(?<=\.)\s+/);
+
 export function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pt-[6.5rem] md:pt-[8rem]">
-      <div className="shell pb-16 pt-4 lg:pb-24 lg:pt-8">
-        {/* Full-width headline gives the tagline a wide measure: two lines at every width. */}
-        <h1 {...rise(0)} className="animate-rise max-w-[24ch] text-display text-espresso">
-          Luxury beauty. Effortless confidence.
-        </h1>
+    <section id="top" className="relative overflow-hidden pt-24">
+      <div className="shell grid gap-12 pb-20 pt-6 lg:grid-cols-12 lg:items-center lg:gap-12 lg:pb-24 lg:pt-10">
+        {/* ---- Copy column ---- */}
+        <div className="lg:col-span-6">
+          {/* Proof signal: the live Google rating, linked to its source. */}
+          <a
+            {...rise(0)}
+            href={reviews.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="animate-rise caption-1 inline-flex items-center gap-2 rounded-full border border-linen bg-cream/70 px-3 py-1 text-stone transition-colors duration-300 hover:border-stone/40 hover:text-espresso"
+          >
+            <span aria-hidden className="flex gap-0.5 text-plum">
+              {Array.from({ length: 5 }, (_, index) => (
+                <StarIcon key={index} weight="fill" className="h-3 w-3" />
+              ))}
+            </span>
+            <span>
+              <span className="text-espresso">{reviews.rating.toFixed(1)}</span> from {reviews.count} Google reviews
+            </span>
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
 
-        <div className="mt-10 grid gap-y-12 lg:mt-16 lg:grid-cols-12 lg:gap-x-12">
-          {/* ---- Copy column: stretches to the image's height, so the phone
-              link sits on the image's baseline on wide screens. ---- */}
-          <div className="flex flex-col lg:col-span-5">
-            <p {...rise(0.08)} className="animate-rise max-w-[38ch] text-lede text-stone">
-              {business.shortDescription}
-            </p>
+          <h1 {...rise(0.06)} className="animate-rise heading-1 text-hero-gradient mt-6 max-w-[680px] pb-1">
+            {taglineFirst}
+            <br />
+            {taglineSecond}
+          </h1>
 
-            <div {...rise(0.16)} className="animate-rise mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <a
-                href="#contact"
-                className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-espresso px-7 py-4 text-base font-medium tracking-wide text-cream transition-colors duration-300 hover:bg-plum"
-              >
-                {booking.primaryLabel}
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
-              </a>
-              <a
-                href="#gallery"
-                className="inline-flex items-center justify-center gap-2.5 rounded-full border border-stone/30 px-7 py-4 text-base font-medium tracking-wide text-espresso transition-colors duration-300 hover:border-espresso hover:bg-espresso/5"
-              >
-                Explore our work
-              </a>
-            </div>
+          <p {...rise(0.12)} className="animate-rise body-7 mt-6 max-w-[680px] text-stone">
+            {business.shortDescription}
+          </p>
 
-            {/* Two contact facts above the fold: the phone and where the
-                studio is. Hours are stated once, in Contact and the footer. */}
-            <ul {...rise(0.24)} className="animate-rise mt-10 flex flex-col gap-3 text-base lg:mt-auto lg:pt-16">
-              <li className="flex items-center gap-3">
-                <Phone className="h-4 w-4 shrink-0 text-rose" aria-hidden />
-                <a href={`tel:${booking.phone.tel}`} className="text-espresso transition-colors hover:text-plum">
-                  <span className="sr-only">Call the studio on </span>
-                  {booking.phone.label}
-                </a>
-              </li>
-              <li className="flex items-center gap-3 text-stone">
-                <MapPin className="h-4 w-4 shrink-0 text-rose" aria-hidden />
-                {business.address.line3}, {business.address.city}
-              </li>
-            </ul>
+          {/* One primary action above the fold. */}
+          <div {...rise(0.18)} className="animate-rise mt-8">
+            <a href="#contact" className={`${buttonPrimary} group w-full sm:w-auto`}>
+              {booking.primaryLabel}
+              <ArrowRightIcon
+                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none"
+                aria-hidden
+              />
+            </a>
           </div>
 
-          {/* ---- Image column ---- */}
-          <div {...rise(0.12)} className="animate-rise lg:col-span-6 lg:col-start-7">
-            <div className="relative ml-auto aspect-[4/5] w-full max-w-[32rem] overflow-hidden rounded-[1.75rem] lg:aspect-auto lg:h-[32rem] lg:max-w-none">
-              <Image
-                src="/images/hero-nails.webp"
-                alt="A nail technician painting fine detail onto a client's nails"
-                fill
-                priority
-                sizes="(min-width: 1024px) 45vw, 100vw"
-                className="object-cover"
-              />
-            </div>
+          <ul {...rise(0.24)} className="animate-rise body-6 mt-8 flex flex-col gap-3 text-stone sm:flex-row sm:gap-6">
+            <li className="flex items-center gap-2">
+              <PhoneIcon className="h-4 w-4 shrink-0 text-rose" aria-hidden />
+              <a href={`tel:${booking.phone.tel}`} className="text-espresso transition-colors duration-300 hover:text-plum">
+                <span className="sr-only">Call the studio on </span>
+                {booking.phone.label}
+              </a>
+            </li>
+            <li className="flex items-center gap-2">
+              <MapPinIcon className="h-4 w-4 shrink-0 text-rose" aria-hidden />
+              {business.address.line3}, {business.address.city}
+            </li>
+          </ul>
+        </div>
+
+        {/* ---- Image column ---- */}
+        <div {...rise(0.12)} className="animate-rise lg:col-span-6">
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-sand sm:aspect-[4/3] lg:aspect-[4/5] lg:max-h-[36rem]">
+            <Image
+              src="/images/hero-nails.webp"
+              alt="A nail technician painting fine detail onto a client's nails"
+              fill
+              priority
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              className="object-cover"
+            />
           </div>
         </div>
       </div>

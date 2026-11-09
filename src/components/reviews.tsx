@@ -1,6 +1,7 @@
-import { ArrowUpRight, Star } from "lucide-react";
+import { ArrowUpRightIcon, QuotesIcon, StarIcon } from "@phosphor-icons/react/ssr";
 import { Reveal } from "@/components/reveal";
 import { reviews } from "@/content/site";
+import { textLink } from "@/lib/ui";
 
 /**
  * Genuine Google reviews only: the listing's rating and the review extracts
@@ -9,59 +10,61 @@ import { reviews } from "@/content/site";
  */
 export function Reviews() {
   return (
-    <section id="reviews" aria-labelledby="reviews-heading" className="scroll-mt-28 bg-sand">
-      <div className="shell grid gap-14 py-20 md:py-28 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
+    <section id="reviews" aria-labelledby="reviews-heading" className="scroll-mt-24 bg-sand">
+      <div className="shell section-y grid gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
           <Reveal>
-            <h2 id="reviews-heading" className="max-w-[14ch] text-headline text-espresso">
+            <p className="caption-3 text-plum">Reviews</p>
+            <h2 id="reviews-heading" className="heading-2 mt-3 max-w-[14ch] text-espresso">
               In our clients&rsquo; words.
             </h2>
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="mt-10">
-              <p className="flex items-baseline gap-4">
-                <span className="font-serif text-headline leading-none text-espresso">{reviews.rating.toFixed(1)}</span>
+            <div className="mt-8">
+              <p className="flex items-center gap-4">
+                <span className="heading-2 tabular-nums text-espresso">{reviews.rating.toFixed(1)}</span>
                 <span className="sr-only">out of 5 stars</span>
                 <span aria-hidden className="flex gap-1 text-plum">
                   {Array.from({ length: 5 }, (_, index) => (
-                    <Star key={index} className="h-4 w-4" fill="currentColor" strokeWidth={0} />
+                    <StarIcon key={index} weight="fill" className="h-4 w-4" />
                   ))}
                 </span>
               </p>
-              <p className="mt-3 text-sm text-stone">
+              <p className="body-6 mt-3 text-stone">
                 From {reviews.count} Google reviews, as of {reviews.asOf}.
               </p>
-              <a
-                href={reviews.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-plum underline decoration-plum/30 underline-offset-4 transition-colors hover:decoration-plum"
-              >
+              <a href={reviews.url} target="_blank" rel="noopener noreferrer" className={`${textLink} mt-6`}>
                 Read every review on Google
-                <ArrowUpRight className="h-4 w-4" aria-hidden />
+                <ArrowUpRightIcon className="h-4 w-4" aria-hidden />
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
             </div>
           </Reveal>
         </div>
 
-        <div className="lg:col-span-7 lg:col-start-6">
-          <ul className="space-y-10">
-            {reviews.highlights.map((quote, index) => (
-              <li key={quote}>
-                <Reveal delay={index * 0.08}>
-                  <figure className="border-l border-rose/60 pl-6 md:pl-8">
-                    <blockquote>
-                      <p className="serif-italic text-title text-espresso">&ldquo;{quote}&rdquo;</p>
-                    </blockquote>
-                    <figcaption className="mt-4 text-small text-stone">Google review</figcaption>
-                  </figure>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className="grid gap-4 lg:col-span-7 lg:col-start-6">
+          {reviews.highlights.map((quote, index) => (
+            <li key={quote}>
+              <Reveal delay={index * 0.08}>
+                <figure className="rounded-3xl border border-linen bg-cream p-6 md:p-8">
+                  <QuotesIcon weight="fill" className="h-6 w-6 text-blush-deep" aria-hidden />
+                  <blockquote className="mt-4">
+                    <p className="title-1 text-espresso">{quote}</p>
+                  </blockquote>
+                  <figcaption className="caption-2 mt-4 flex items-center gap-2 text-stone">
+                    <span aria-hidden className="flex gap-0.5 text-plum">
+                      {Array.from({ length: 5 }, (_, star) => (
+                        <StarIcon key={star} weight="fill" className="h-3 w-3" />
+                      ))}
+                    </span>
+                    Google review
+                  </figcaption>
+                </figure>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

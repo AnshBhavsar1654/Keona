@@ -4,6 +4,11 @@
    Keona Beauty Salon — design tokens
    Warm ivory ground, espresso ink, plum accent, blush + taupe support.
    Every component references these tokens only.
+
+   Type, spacing, radius and motion follow the landing-page-design skill
+   (.agents/skills/landing-page-design): Tailwind's default type scale only,
+   named text styles below, spacing limited to 0/2/4/8/12/16/24/32/40/48/64/
+   80/96px, Tailwind radii, one easing curve.
    ========================================================================== */
 
 @theme {
@@ -22,32 +27,17 @@
   --color-plum-deep: #432030;
   --color-wine: #341a26;
 
-  /* --- Type families (wired to next/font) -------------------------------- */
-  --font-serif: var(--font-display), ui-serif, Georgia, serif;
-  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-
-  /* --- Fluid type scale --------------------------------------------------
-     A short scale: display, headline, title, lede, body (16px default) and
-     small (13px). Readable text never drops below 13px. */
-  --text-display: clamp(1.9rem, -0.8rem + 8.6vw, 5rem);
-  --text-display--line-height: 0.98;
-  --text-display--letter-spacing: -0.02em;
-  --text-headline: clamp(1.75rem, 1.15rem + 2.6vw, 3.25rem);
-  --text-headline--line-height: 1.04;
-  --text-headline--letter-spacing: -0.015em;
-  --text-title: 1.5rem;
-  --text-title--line-height: 1.2;
-  --text-lede: 1.125rem;
-  --text-lede--line-height: 1.6;
-  --text-small: 0.8125rem;
-  --text-small--line-height: 1.5;
+  /* --- Type family (wired to next/font) ---------------------------------- */
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 
   /* --- Motion ------------------------------------------------------------ */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Every `transition-*` utility uses the base curve, never a browser default. */
+  --default-transition-duration: 300ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --animate-rise: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-nav-in: nav-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-menu-row: menu-row 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-rise: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-nav-in: nav-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Above-the-fold entrance. Pure CSS so the hero (and its LCP image) paints
@@ -55,7 +45,7 @@
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(32px);
   }
   to {
     opacity: 1;
@@ -67,19 +57,7 @@
 @keyframes nav-in {
   from {
     opacity: 0;
-    transform: translateY(-14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Mobile-menu rows, staggered by `animation-delay` on each row. */
-@keyframes menu-row {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
+    transform: translateY(-16px);
   }
   to {
     opacity: 1;
@@ -91,8 +69,7 @@
    Base
    ========================================================================== */
 
-/* Layered so Tailwind utilities (e.g. `font-sans` on a heading, `hidden` on an
-   svg) always win over these defaults. */
+/* Layered so Tailwind utilities always win over these defaults. */
 @layer base {
   * {
     min-width: 0;
@@ -100,8 +77,7 @@
 
   html {
     scroll-behavior: smooth;
-    /* Anchor offset for the fixed header lives on each section (scroll-mt-28);
-       a scroll-padding here as well would double it. */
+    /* Anchor offset for the fixed header lives on each section (scroll-mt-24). */
     -webkit-text-size-adjust: 100%;
   }
 
@@ -114,9 +90,12 @@
       opacity: 1 !important;
       transform: none !important;
     }
+    [data-word] {
+      opacity: 1 !important;
+      transition: none !important;
+    }
     .animate-rise,
-    .animate-nav-in,
-    .animate-menu-row {
+    .animate-nav-in {
       animation: none;
     }
   }
@@ -137,20 +116,22 @@
 
   :focus-visible {
     outline: 2px solid var(--color-plum);
-    outline-offset: 3px;
-    border-radius: 2px;
+    outline-offset: 2px;
   }
 
   h1,
   h2,
   h3,
-  h4 {
-    font-family: var(--font-serif);
-    font-weight: 400;
+  h4,
+  h5,
+  h6 {
     text-wrap: balance;
   }
 
-  p {
+  p,
+  li,
+  dd,
+  blockquote {
     text-wrap: pretty;
   }
 
@@ -161,25 +142,193 @@
 }
 
 /* ==========================================================================
-   Layout + type utilities
+   Layout utilities
    ========================================================================== */
 
 @utility shell {
   width: 100%;
-  max-width: 88rem;
+  max-width: 80rem;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4.5vw, 5rem);
+  padding-inline: 1rem; /* Spacing-200 */
+  @media (width >= 40rem) {
+    padding-inline: 2rem; /* Spacing-400 */
+  }
+  @media (width >= 64rem) {
+    padding-inline: 3rem; /* Spacing-600 */
+  }
 }
 
-@utility shell-narrow {
-  width: 100%;
-  max-width: 60rem;
-  margin-inline: auto;
-  padding-inline: clamp(1.25rem, 5vw, 4.5rem);
+/* Vertical rhythm for every section: 80px, then 96px from md. */
+@utility section-y {
+  padding-block: 5rem;
+  @media (width >= 48rem) {
+    padding-block: 6rem;
+  }
 }
 
-@utility serif-italic {
-  font-family: var(--font-serif);
-  font-style: italic;
+/* ==========================================================================
+   Named text styles (landing-page-design B1). Each maps to one Tailwind
+   scale step. Headings step down the scale on small screens so the hero
+   fits a 390px viewport, but never leave it.
+   ========================================================================== */
+
+@utility heading-1 {
+  font-size: var(--text-4xl);
+  line-height: var(--text-4xl--line-height);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  @media (width >= 40rem) {
+    font-size: var(--text-5xl);
+    line-height: 1;
+  }
+  @media (width >= 64rem) {
+    font-size: var(--text-6xl);
+    line-height: 1;
+  }
+}
+
+@utility heading-2 {
+  font-size: var(--text-3xl);
+  line-height: var(--text-3xl--line-height);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  @media (width >= 48rem) {
+    font-size: var(--text-4xl);
+    line-height: var(--text-4xl--line-height);
+  }
+  @media (width >= 64rem) {
+    font-size: var(--text-5xl);
+    line-height: 1;
+  }
+}
+
+@utility heading-3 {
+  font-size: var(--text-2xl);
+  line-height: var(--text-2xl--line-height);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  @media (width >= 48rem) {
+    font-size: var(--text-3xl);
+    line-height: var(--text-3xl--line-height);
+  }
+  @media (width >= 64rem) {
+    font-size: var(--text-4xl);
+    line-height: var(--text-4xl--line-height);
+  }
+}
+
+@utility heading-5 {
+  font-size: var(--text-2xl);
+  line-height: var(--text-2xl--line-height);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+@utility heading-6 {
+  font-size: var(--text-xl);
+  line-height: var(--text-xl--line-height);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+@utility title-1 {
+  font-size: var(--text-xl);
+  line-height: var(--text-xl--line-height);
+  font-weight: 500;
+}
+
+@utility title-2 {
+  font-size: var(--text-lg);
+  line-height: var(--text-lg--line-height);
+  font-weight: 500;
+}
+
+@utility title-3 {
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
+  font-weight: 500;
+}
+
+@utility title-4 {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  font-weight: 500;
+}
+
+@utility body-2 {
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
+  font-weight: 500;
+}
+
+@utility body-3 {
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
   font-weight: 400;
+}
+
+@utility body-5 {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  font-weight: 500;
+}
+
+@utility body-6 {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  font-weight: 400;
+}
+
+/* Body 7: the lead paragraph under section headings (text-lg, regular). */
+@utility body-7 {
+  font-size: var(--text-lg);
+  line-height: var(--text-lg--line-height);
+  font-weight: 400;
+}
+
+@utility button-md {
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
+  font-weight: 600;
+}
+
+@utility button-sm {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  font-weight: 600;
+}
+
+@utility caption-1 {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  font-weight: 500;
+}
+
+@utility caption-2 {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  font-weight: 400;
+}
+
+@utility caption-3 {
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@utility caption-5 {
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  font-weight: 400;
+}
+
+/* Hero heading: the one place a gradient is allowed, and only on text.
+   Espresso into a warm grey, the brand-tinted take on #000 → #666. */
+@utility text-hero-gradient {
+  background-image: linear-gradient(90deg, var(--color-espresso) 0%, #6f6156 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }

@@ -1,19 +1,26 @@
 import { SiteHeader } from "@/components/site-header";
 import { Hero } from "@/components/hero";
 import { Services } from "@/components/services";
-import { Gallery } from "@/components/gallery";
 import { About } from "@/components/about";
+import { Gallery } from "@/components/gallery";
 import { Reviews } from "@/components/reviews";
+import { HowItWorks } from "@/components/how-it-works";
+import { Faq } from "@/components/faq";
 import { Visit } from "@/components/visit";
 import { SiteFooter } from "@/components/site-footer";
 import { MobileBookingBar } from "@/components/mobile-booking-bar";
 
+/**
+ * One page, one action: book an appointment. Hero (offer + proof) →
+ * services (what you get) → tagline moment → the work → proof → how
+ * booking works → objections (FAQ) → the same booking action, made concrete.
+ */
 export default function HomePage() {
   return (
     <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-espresso focus:px-5 focus:py-3 focus:text-sm focus:text-cream"
+        className="button-sm sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-espresso focus:px-3 focus:py-2 focus:text-cream"
       >
         Skip to content
       </a>
@@ -23,9 +30,11 @@ export default function HomePage() {
       <main id="main">
         <Hero />
         <Services />
-        <Gallery />
         <About />
+        <Gallery />
         <Reviews />
+        <HowItWorks />
+        <Faq />
         <Visit />
       </main>
 
