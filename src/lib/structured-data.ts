@@ -5,7 +5,7 @@ const baseUrl = site.url.replace(/\/$/, "");
 
 /**
  * LocalBusiness structured data (schema.org BeautySalon), built only from
- * verified facts. Prices are omitted because none are published. Ratings are
+ * verified facts. Prices are omitted: the salon quotes them on enquiry. Ratings are
  * omitted on purpose: Google ignores self-served review markup for local
  * businesses, and the live rating already comes from the Business Profile.
  */
@@ -53,11 +53,15 @@ export function structuredData() {
       itemListElement: serviceCategories.map((category) => ({
         "@type": "OfferCatalog",
         name: category.name,
-        itemListElement: category.items.map((item) => ({
-          "@type": "Offer",
-          itemOffered: { "@type": "Service", name: item.name },
-          ...(item.price ? { description: item.price } : {}),
-        })),
+        itemListElement: category.groups.flatMap((group) =>
+          group.items.map((item) => ({
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: group.items.length > 2 || group.name === category.name ? `${group.name}: ${item}` : item,
+            },
+          })),
+        ),
       })),
     },
   };

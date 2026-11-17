@@ -100,7 +100,7 @@ Contact, repeated as a footer NAP, and previewed as the phone + address pair in 
 | Phone and address | Hero (above the fold), then in full in Contact — plus the NAP repeat in the footer |
 | Hours | Contact, summarised in the footer |
 | Instagram handle | Contact, footer |
-| Treatments and the price note | Services |
+| Treatments and the price note | Services (overview), Menu (every treatment, prices on request) |
 | Rating and review extracts | Reviews |
 | Logo, tagline, promise | Masthead/footer artwork; the promise is quoted once, in About |
 
@@ -112,8 +112,8 @@ Handy switches in the same file:
 - `booking.whatsapp` — set to a digits-only international number (e.g. `"919274829140"`) and a
   WhatsApp button appears in the Contact section and the mobile booking bar. Leave `null` until
   the owner confirms which number is on WhatsApp.
-- Service `price` / `duration` — add either to an item and it replaces the "Price on request"
-  label.
+- `serviceCategories` / `combos` — the full menu from the salon's final price list (Nov 2026).
+  By the owner's choice no prices are published: every treatment is quoted on enquiry.
 - `galleryMeta.placeholders` — set `false` once the studio's own photographs are in, which hides
   the "placeholder photography" note.
 - `reviews` — the rating, count and `asOf` date come from the Google Business Profile; refresh
@@ -188,16 +188,14 @@ omitted until confirmed. (Also mirrored in `needsConfirmation` in `src/content/s
 1. **Address wording.** Instagram reads "Shop No. 2 & 3, Ayunum Greens … SMVS Road, Randesan";
    Google lists "Shop-3, Ayunam Greens, near Raysan Road, Kudasan, Gandhinagar 382426". Choose one
    and use it everywhere.
-2. **Prices and treatment durations** — currently "Price on request".
-3. **The full service menu** — items with `source: "google-review"` (manicure, pedicure, hair spa,
-   chemical treatments, waxing, threading, makeup) come from client reviews, not the salon. Confirm
-   each, and add anything missing (gel polish, lashes).
-4. **Which phone number (if either) is on WhatsApp.**
-5. **The studio's own photography** to replace the placeholders.
-6. **A vector (SVG/EPS) version of the logo** — the site renders the supplied raster artwork.
-7. **The production domain** (`NEXT_PUBLIC_SITE_URL`).
-8. **Owner names**: "Komal and Kosha" come from a Google review. Confirm the spelling and anything they want said about themselves.
-9. **Whether opening hours change on holidays and festivals.**
+2. **Bridal and makeup** — not on the final price list (they come from the Instagram bio and
+   client reviews). Confirm they are still offered.
+3. **Which phone number (if either) is on WhatsApp.**
+4. **The studio's own photography** to replace the placeholders.
+5. **A vector (SVG/EPS) version of the logo** — the site renders the supplied raster artwork.
+6. **The production domain** (`NEXT_PUBLIC_SITE_URL`).
+7. **Owner names**: "Komal and Kosha" come from a Google review. Confirm the spelling and anything they want said about themselves.
+8. **Whether opening hours change on holidays and festivals.**
 
 ## Project structure
 

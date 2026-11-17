@@ -13,13 +13,22 @@
  *   owner-brief        — the project brief supplied by the salon
  *   google-review      — the salon's Google reviews (screenshots, 9 Nov 2026):
  *                        treatments clients say they had at the studio
+ *   price-list         — the salon's final price list (PDF, 17 Nov 2026).
+ *                        Service names only: by the owner's choice,
+ *                        prices are given on enquiry, never published.
  *
  * Anything listed in `needsConfirmation` at the bottom is a known gap or
  * discrepancy. Confirm it with the owner before launch. Nothing here is
  * invented: no prices, reviews, qualifications or claims are made up.
  */
 
-export type Source = "instagram-bio" | "instagram-caption" | "google-maps" | "owner-brief" | "google-review";
+export type Source =
+  | "instagram-bio"
+  | "instagram-caption"
+  | "google-maps"
+  | "owner-brief"
+  | "google-review"
+  | "price-list";
 
 /** Google Business Profile place ID, read from the salon's Maps listing. */
 const placeId = "ChIJD6raIDwrXDkRjaFa4Kxbe0E";
@@ -146,14 +155,16 @@ export function whatsappUrl(number: string): string {
   return `https://wa.me/${number}?text=${text}`;
 }
 
-export interface ServiceItem {
+/**
+ * A group of treatments on the salon's menu, e.g. "Hair spa". `items` are the
+ * treatment names as the price list gives them (lightly re-cased).
+ */
+export interface MenuGroup {
+  id: string;
   name: string;
-  /** Optional one-liner under the name. */
+  /** Optional one-liner, e.g. "Threading, classic or Brazilian wax". */
   note?: string;
-  /** e.g. "₹1,200" or "From ₹800". Leave undefined until the owner confirms. */
-  price?: string;
-  /** e.g. "60 min". Leave undefined until the owner confirms. */
-  duration?: string;
+  items: string[];
   source: Source;
 }
 
@@ -164,57 +175,192 @@ export interface ServiceCategory {
   blurb: string;
   /** Lucide icon name resolved in the component. */
   icon: "sparkles" | "scissors" | "droplet" | "gem";
-  items: ServiceItem[];
+  groups: MenuGroup[];
 }
 
 /**
- * Only treatments the salon or its clients name are listed. Categories come
- * from the Instagram bio; hair and skin treatments from the salon's captions
- * ("Hair – Hair Cut • Styling • Coloring • Highlights", "Skin – Facial •
- * Clean-Up"); nail extensions and nail art from the owner's brief. Items
- * marked `google-review` are treatments clients say they had in their Google
- * reviews (manicure, pedicure, hair spa, waxing, threading, makeup and so on).
- *
- * Add `price` / `duration` to any item and it appears on the site; items
- * without them show `servicesMeta.priceLabel`.
+ * The full menu, transcribed from the salon's final price list ("Keona_Final
+ * Price List.pdf", supplied 17 Nov 2026). The owner asked for services only:
+ * prices are given on enquiry, so none are published on the site. Bridal comes
+ * from the Instagram bio and client reviews; it is not on the price list.
  */
 export const serviceCategories: ServiceCategory[] = [
   {
-    id: "nails",
-    name: "Nails",
-    blurb: "Extensions, nail art and hand and foot care, finished with a clean and even shape.",
-    icon: "gem",
-    items: [
-      { name: "Nail Extensions", note: "Including acrylic", source: "owner-brief" },
-      { name: "Nail Art", source: "owner-brief" },
-      { name: "Manicure + Pedicure", note: "Basic", price: "₹2,200", source: "google-review" },
-    ],
-  },
-  {
     id: "hair",
     name: "Hair",
-    blurb: "Cuts, colour, styling and care, tailored to your face and texture.",
+    blurb: "Cuts, colour, styling, spa and treatments, tailored to your face and texture.",
     icon: "scissors",
-    items: [
-      { name: "Hair Cut", source: "instagram-caption" },
-      { name: "Styling", note: "Including blowouts", source: "instagram-caption" },
-      { name: "Colouring", price: "From ₹3,250", source: "instagram-caption" },
-      { name: "Highlights", price: "From ₹450", source: "instagram-caption" },
-      { name: "Chemical Treatments", price: "From ₹3,500", source: "google-review" },
-      { name: "Hair Spa", price: "From ₹1,500", source: "google-review" },
-      { name: "Shampoo & Conditioning", source: "google-review" },
+    groups: [
+      {
+        id: "hair-cut",
+        name: "Hair cuts",
+        items: ["Cut and bangs", "Hair trim", "Basic cut", "Advanced cut", "Cut + wash + style"],
+        source: "price-list",
+      },
+      {
+        id: "wash-style",
+        name: "Wash and style",
+        items: [
+          "Shampoo",
+          "Conditioning",
+          "Shampoo + condition",
+          "Blow dry",
+          "Ironing",
+          "Curling",
+          "Head massage",
+          "Head massage + wash + blow dry",
+        ],
+        source: "price-list",
+      },
+      {
+        id: "hair-spa",
+        name: "Hair spa",
+        items: [
+          "Regular",
+          "Deep nourishing",
+          "Scalp detox",
+          "Anti hair-fall",
+          "Anti dandruff",
+          "Absolute Molecular Repair / Vitamino Colour Spectrum",
+        ],
+        source: "price-list",
+      },
+      {
+        id: "colour",
+        name: "Colour closet",
+        items: ["Root touch-up, half or full", "Global colour", "INOA"],
+        source: "price-list",
+      },
+      {
+        id: "highlights",
+        name: "Highlights",
+        items: ["Face framing", "Partial", "Full", "Balayage", "Ombre", "Fashion colour", "Colour correction"],
+        source: "price-list",
+      },
+      {
+        id: "chemical",
+        name: "Chemical treatments",
+        items: ["Straightening", "Smoothening", "Re-bonding", "Botoliss Botox", "Protein treatment", "Nanoplatia"],
+        source: "price-list",
+      },
     ],
   },
   {
     id: "skin",
     name: "Skin",
-    blurb: "Facials, clean ups, waxing and brows, with skin friendly products.",
+    blurb: "Clean ups, facials, threading and waxing, with skin friendly products.",
     icon: "droplet",
-    items: [
-      { name: "Facial", price: "From ₹2,200", source: "instagram-caption" },
-      { name: "Clean up", note: "Keona signature", price: "₹2,250", source: "instagram-caption" },
-      { name: "Waxing", note: "Full legs, full arms and underarms", price: "From ₹900", source: "google-review" },
-      { name: "Eyebrow Threading & Shaping", price: "₹75", source: "google-review" },
+    groups: [
+      {
+        id: "clean-up",
+        name: "Clean up",
+        items: ["Classic Essential Glow", "Pore Detox", "Vitamin C Infusion", "Keona Signature", "Express Clean Up"],
+        source: "price-list",
+      },
+      {
+        id: "facial",
+        name: "Facials",
+        items: ["Classic", "Age Lift", "Hydra, without machine", "Hydra, with machine", "Korean", "Pure White", "Kan Kepeki"],
+        source: "price-list",
+      },
+      {
+        id: "o3",
+        name: "O3+ facials",
+        items: ["Age Lock", "Whitening", "Sea Weed"],
+        source: "price-list",
+      },
+      {
+        id: "grooming",
+        name: "Threading and face wax",
+        note: "Threading, classic wax or Brazilian wax",
+        items: ["Eyebrow", "Upper lip", "Forehead", "Chin", "Lower lip", "Middle eyebrow", "Side locks", "Full face"],
+        source: "price-list",
+      },
+      {
+        id: "waxing",
+        name: "Body waxing",
+        note: "Classic wax or Rica / roll on",
+        items: [
+          "Half arms",
+          "Full arms",
+          "Underarms",
+          "Half legs",
+          "Full legs",
+          "Full legs + full arms + underarms",
+          "Full body",
+        ],
+        source: "price-list",
+      },
+    ],
+  },
+  {
+    id: "nails",
+    name: "Nails",
+    blurb: "Manicures, pedicures, gel, extensions and nail art, finished with a clean, even shape.",
+    icon: "gem",
+    groups: [
+      {
+        id: "mani-pedi",
+        name: "Manicure and pedicure",
+        items: ["Essential", "Radiance", "Hydration", "Choco Luxe", "Cream Dream", "Foot spa"],
+        source: "price-list",
+      },
+      {
+        id: "mini-nail",
+        name: "Mini nail services",
+        items: [
+          "Russian manicure",
+          "Cut, file, shape, polish",
+          "Polish application",
+          "French polish",
+          "Hand massage",
+          "Leg massage",
+        ],
+        source: "price-list",
+      },
+      {
+        id: "gel-polish",
+        name: "Gel polish",
+        items: ["Gel polish", "Gel polish + basic glitter finger / line art", "Builder / Lexan gel overlay"],
+        source: "price-list",
+      },
+      {
+        id: "extensions",
+        name: "Extensions",
+        items: [
+          "Soft gel extension (Gel-X)",
+          "Temporary extension",
+          "Builder gel extension",
+          "Lexan gel extension",
+          "Poly gel extension",
+        ],
+        source: "price-list",
+      },
+      {
+        id: "art",
+        name: "Nail art add-ons",
+        items: [
+          "Full nail glitter or basic line / dotting art",
+          "French tips",
+          "Magnetic / cat eye polish",
+          "Chrome-based art",
+          "Stone work",
+          "Charms",
+        ],
+        source: "price-list",
+      },
+      {
+        id: "infills",
+        name: "Infills",
+        items: ["Soft gel re-balance with builder gel", "Builder gel refill", "Lexan gel refill", "Poly gel refill"],
+        source: "price-list",
+      },
+      {
+        id: "removals",
+        name: "Removals",
+        items: ["Gel polish removal", "Extension removal"],
+        source: "price-list",
+      },
     ],
   },
   {
@@ -222,22 +368,33 @@ export const serviceCategories: ServiceCategory[] = [
     name: "Bridal",
     blurb: "Bridal packages and makeup for the wedding day, planned with you ahead of time.",
     icon: "sparkles",
-    items: [
+    groups: [
       {
-        name: "Bridal Packages",
+        id: "bridal",
+        name: "Bridal",
         note: "Call to talk through your day and what you would like.",
+        items: ["Bridal packages", "Makeup"],
         source: "instagram-bio",
       },
-      { name: "Makeup", source: "google-review" },
     ],
   },
 ];
 
+/** Keona's own combos, from the final price list (prices on enquiry). */
+export const combos = [
+  { name: "Combo 1", includes: "Clean up + classic or Rica wax trio", extra: "Free eyebrow" },
+  { name: "Combo 2", includes: "Classic facial + classic or Rica wax trio", extra: "Free eyebrow" },
+  { name: "Combo 3", includes: "Hair treatment + basic gel nails", extra: "Free eyebrow" },
+];
+
 export const servicesMeta = {
-  /** Shown where an item has no confirmed price. */
-  priceLabel: "Price on request",
+  /** Shown wherever a price would otherwise appear. */
+  priceLabel: "Prices on request",
   note:
-    "Starting prices are shown with each treatment, and the full list with packages is below. Call or message the studio to confirm a price and find a time that suits you.",
+    "Every treatment is quoted for you, as rates depend on hair length, nail length and skin type. Call or message the studio for a price and a time that suits you.",
+  /** Shown beside the full menu. */
+  menuNote:
+    "Prices are shared on enquiry, since they depend on hair length, nail length, skin type and the products used. Call or message and the studio will quote for you.",
 };
 
 export type GalleryCategory = "Nails" | "Hair" | "Skin" | "Bridal";
@@ -333,160 +490,6 @@ export const reviews = {
   url: business.maps.reviewsUrl,
 };
 
-/* ---------------------------------------------------------------------------
- * Prices
- * ---------------------------------------------------------------------------
- * Transcribed from the salon's Diwali offer flyer (supplied 9 Nov 2026) and
- * used as the current price list until the owner sends changes. Amounts are
- * in rupees; package totals were checked against their line items.
- * Abbreviations are kept as the salon writes them (see `pricing.key`).
- */
-export interface PriceLine {
-  name: string;
-  /** Sub-label, e.g. "Half" or "Rica". */
-  detail?: string;
-  /** Rupees. `null` with `complimentary` for included extras. */
-  price: number | null;
-  complimentary?: boolean;
-  /** Shown as "From ₹…". */
-  from?: boolean;
-}
-
-export interface PriceGroup {
-  id: string;
-  name: string;
-  /** e.g. "For shoulder length hair". */
-  note?: string;
-  items: PriceLine[];
-  /** Sum of the items, shown struck through when an offer price exists. */
-  total?: number;
-  offerPrice?: number;
-  /** Packages with more than one total (regular vs Rica wax). */
-  totals?: { label: string; price: number }[];
-  /** Included extras, e.g. "Hand and foot massage". */
-  complimentary?: string[];
-}
-
-export const pricing = {
-  asOf: "November 2026",
-  label: "Diwali offer prices",
-  note: "Current prices from the studio's Diwali offer. Prices can change, so confirm when you book.",
-  key: "FL full legs · FA full arms · UA underarms · UL upper lip · FH forehead",
-
-  /** Bundled packages, each with an offer price. */
-  packages: [
-    {
-      id: "basic",
-      name: "Basic package",
-      items: [
-        { name: "Hair spa", price: 1500 },
-        { name: "Classic facial", price: 2200 },
-        { name: "Eyebrow", price: 75 },
-        { name: "FL + FA + UA", detail: "Classic", price: 900 },
-        { name: "Basic manicure + pedicure", price: 2200 },
-      ],
-      total: 6875,
-      offerPrice: 6180,
-    },
-    {
-      id: "shea",
-      name: "Shea package",
-      items: [
-        { name: "Hair spa", price: 3500 },
-        { name: "Classic facial", price: 2200 },
-        { name: "Eyebrow", price: 75 },
-        { name: "FL + FA + UA", detail: "Rica", price: 1400 },
-        { name: "Basic manicure + pedicure", price: 2200 },
-      ],
-      total: 9375,
-      offerPrice: 8437,
-    },
-    {
-      id: "clean-up",
-      name: "Clean up package",
-      items: [
-        { name: "Keona signature clean up", price: 2250 },
-        { name: "FL + FA + UA", price: 900 },
-        { name: "FB + UL + FH", price: 115 },
-        { name: "Head massage", price: 400 },
-      ],
-      total: 3665,
-      offerPrice: 3298,
-    },
-    {
-      id: "full-body-massage",
-      name: "Full body massage package",
-      items: [
-        { name: "Full body massage", price: 4000 },
-        { name: "Root touch up", detail: "Shoulder length hair", price: 1500 },
-        { name: "FL + FA + UA", price: 900 },
-        { name: "FB + UL + FH", price: 115 },
-      ],
-      total: 6515,
-      complimentary: ["Head massage"],
-    },
-    {
-      id: "touch-up-facial",
-      name: "Touch up and facial package",
-      items: [
-        { name: "Root touch up", detail: "Half, shoulder length hair", price: 1500 },
-        { name: "Root touch up", detail: "Full, shoulder length hair", price: 2200 },
-        { name: "Facial", detail: "Age lift, hydration, lite or whitening", price: 3000 },
-        { name: "FL + FA + UA", detail: "Regular", price: 900 },
-        { name: "FL + FA + UA", detail: "Rica", price: 1400 },
-        { name: "Full face threading", detail: "Regular", price: 350 },
-        { name: "Full face wax", detail: "Rica", price: 550 },
-      ],
-      totals: [
-        { label: "Total, regular", price: 5750 },
-        { label: "Total, Rica wax", price: 7150 },
-      ],
-      complimentary: ["Hand and foot massage"],
-    },
-  ] satisfies PriceGroup[],
-
-  /** À la carte hair menus. */
-  menus: [
-    {
-      id: "hair-colour",
-      name: "Hair colour",
-      items: [
-        { name: "Global hair colour", price: 3250, from: true },
-        { name: "INOA", price: 4250, from: true },
-      ],
-    },
-    {
-      id: "chemical",
-      name: "Chemical treatments",
-      note: "For shoulder length hair",
-      items: [
-        { name: "Botox bliss", price: 4200 },
-        { name: "Protein", price: 4100 },
-        { name: "Straightening", price: 3500 },
-        { name: "Smoothing", price: 3500 },
-      ],
-    },
-    {
-      id: "highlights",
-      name: "Highlights",
-      note: "For shoulder length hair",
-      items: [
-        { name: "Face framing", price: 2100 },
-        { name: "Per foil", price: 450 },
-        { name: "Balayage", price: 6999 },
-        { name: "Ombre", price: 6999 },
-        { name: "Fashion colour", price: 9999 },
-        { name: "Colour correction", price: 7999 },
-      ],
-    },
-  ] satisfies PriceGroup[],
-};
-
-/** "₹6,180" in Indian digit grouping. */
-export function formatRupees(amount: number): string {
-  return `₹${amount.toLocaleString("en-IN")}`;
-}
-
 /**
  * How booking works. Every step restates a verified fact above: the booking
  * channels (Instagram bio), the "find a time that suits you" line from
@@ -499,30 +502,13 @@ export const bookingSteps = [
   },
   {
     title: "Pick your treatment and time",
-    body: "Tell the studio what you would like and find a slot that suits you. Check the price list below, or just ask.",
+    body: "Tell the studio what you would like and find a slot that suits you. Ask for a price while you are at it.",
   },
   {
     title: "Visit the studio",
     body: `Come to ${business.address.line1}, ${business.address.line3}. Open every day, 10:30 am to 7 pm.`,
   },
 ];
-
-/** Plain-language price summary for the FAQ, read from `pricing`. */
-function priceSummary(): string {
-  const cheapest = Math.min(...pricing.packages.map((group) => group.offerPrice ?? group.total ?? Infinity));
-  const basic = pricing.packages.find((group) => group.id === "basic");
-  const colour = pricing.menus.flatMap((group) => group.items).find((line) => line.name === "Global hair colour");
-  return [
-    `Packages start at ${formatRupees(cheapest)}.`,
-    basic?.offerPrice
-      ? `The basic package of hair spa, facial, eyebrow, waxing, manicure and pedicure is ${formatRupees(basic.offerPrice)}.`
-      : "",
-    colour ? `Global hair colour starts at ${formatRupees(colour.price)}.` : "",
-    "The full price list is on this page, and prices can change, so confirm when you book.",
-  ]
-    .filter(Boolean)
-    .join(" ");
-}
 
 /**
  * Frequently asked questions. Answers only restate facts already in this
@@ -544,13 +530,13 @@ export const faqs: { question: string; answer: string }[] = [
   },
   {
     question: "How much do treatments cost?",
-    answer: priceSummary(),
+    answer: `Prices are given on enquiry, because they depend on hair length, nail length, skin type and the products used. Call ${business.phones[0].label} or message ${business.instagram.handle} and the studio will quote for your treatment.`,
   },
   {
     question: "Which treatments do you offer?",
     answer: `${serviceCategories
-      .map((category) => `${category.name}: ${category.items.map((item) => item.name.toLowerCase()).join(", ")}`)
-      .join(". ")}.`,
+      .map((category) => `${category.name}: ${category.groups.map((group) => group.name.toLowerCase()).join(", ")}`)
+      .join(". ")}. The full menu is on this page.`,
   },
   {
     question: "Do you do bridal looks?",
@@ -564,7 +550,7 @@ export const faqs: { question: string; answer: string }[] = [
 
 export const nav = [
   { label: "Services", href: "#services" },
-  { label: "Prices", href: "#prices" },
+  { label: "Menu", href: "#menu" },
   { label: "Gallery", href: "#gallery" },
   { label: "About", href: "#about" },
   { label: "Reviews", href: "#reviews" },
@@ -588,8 +574,7 @@ export const site = {
 /** Facts still to confirm with the owner before launch (mirrored in README). */
 export const needsConfirmation: string[] = [
   "Address wording: the Instagram caption says “Shop No. 2 & 3, Ayunum Greens … SMVS Road, Randesan”; Google lists “Shop-3, Ayunam Greens, near Raysan Road, Kudasan, Gandhinagar 382426”. Pick one and use it everywhere.",
-  "Prices come from the Diwali offer flyer (Nov 2026); confirm they still apply, plus prices for items still “Price on request”, treatment durations, and what “FB” means in “FB + UL + FH”.",
-  "The full menu: treatments marked `google-review` (manicure, pedicure, hair spa, chemical treatments, waxing, threading, makeup) come from client reviews, not the salon. Confirm each, and add anything missing (e.g. gel polish, lashes).",
+  "Bridal and makeup are not on the final price list (they come from the Instagram bio and client reviews). Confirm they are still offered.",
   "Which phone number (if either) is on WhatsApp.",
   "The studio's own photography to replace the placeholders in /public/images.",
   "A vector (SVG/EPS) version of the logo — the site currently renders the supplied raster artwork (see `business.logo`).",

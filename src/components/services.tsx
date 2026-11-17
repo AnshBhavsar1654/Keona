@@ -2,8 +2,9 @@ import { DiamondIcon, DropIcon, ScissorsIcon, SparkleIcon } from "@phosphor-icon
 import type { Icon } from "@phosphor-icons/react";
 import { Reveal } from "@/components/reveal";
 import { serviceCategories, servicesMeta, type ServiceCategory } from "@/content/site";
+import { textLink } from "@/lib/ui";
 
-const icons: Record<ServiceCategory["icon"], Icon> = {
+const categoryIcons: Record<ServiceCategory["icon"], Icon> = {
   sparkles: SparkleIcon,
   scissors: ScissorsIcon,
   droplet: DropIcon,
@@ -11,8 +12,9 @@ const icons: Record<ServiceCategory["icon"], Icon> = {
 };
 
 /**
- * The treatments: one card per speciality, each with its icon, name, blurb
- * and a ruled list of the treatments the studio itself names.
+ * The treatments at a glance: one card per speciality, each with its icon,
+ * name, blurb and the groups on the menu. Every treatment is in the full menu
+ * below; prices are given on enquiry.
  */
 export function Services() {
   return (
@@ -36,7 +38,7 @@ export function Services() {
 
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
           {serviceCategories.map((category, index) => {
-            const CategoryIcon = icons[category.icon];
+            const CategoryIcon = categoryIcons[category.icon];
             return (
               <li key={category.id}>
                 <Reveal className="h-full" delay={index * 0.06}>
@@ -49,15 +51,14 @@ export function Services() {
                     <p className="body-6 mt-2 text-stone">{category.blurb}</p>
 
                     <ul className="mt-6 border-t border-linen">
-                      {category.items.map((item) => (
-                        <li key={item.name} className="flex items-baseline justify-between gap-4 border-b border-linen py-3">
-                          <span className="min-w-0">
-                            <span className="body-2 block text-espresso">{item.name}</span>
-                            {item.note ? <span className="body-6 mt-1 block text-stone">{item.note}</span> : null}
-                          </span>
-                          <span className="caption-5 shrink-0 text-right text-stone">
-                            {item.price ?? servicesMeta.priceLabel}
-                          </span>
+                      {category.groups.map((group) => (
+                        <li key={group.id} className="flex items-baseline justify-between gap-4 border-b border-linen py-3">
+                          <span className="body-2 min-w-0 text-espresso">{group.name}</span>
+                          {group.items.length > 2 ? (
+                            <span className="caption-5 shrink-0 text-right tabular-nums text-stone">
+                              {group.items.length} options
+                            </span>
+                          ) : null}
                         </li>
                       ))}
                     </ul>
@@ -67,6 +68,12 @@ export function Services() {
             );
           })}
         </ul>
+
+        <p className="mt-8">
+          <a href="#menu" className={textLink}>
+            See every treatment on the full menu
+          </a>
+        </p>
       </div>
     </section>
   );
