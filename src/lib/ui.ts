@@ -6,9 +6,9 @@
 const base =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-3 py-2 transition-[background-color,border-color,color,transform] duration-300 active:scale-[0.98] motion-reduce:active:scale-100";
 
-export const buttonPrimary = `${base} button-md bg-espresso text-cream hover:bg-plum`;
+export const buttonPrimary = `${base} button-md bg-espresso text-cream shadow-sm shadow-espresso/20 hover:bg-plum`;
 
-export const buttonSecondary = `${base} button-md border border-stone/30 text-espresso hover:border-espresso hover:bg-espresso/5`;
+export const buttonSecondary = `${base} button-md border border-stone/30 bg-cream/40 text-espresso hover:border-espresso hover:bg-espresso/5`;
 
 /** Inline text link with an underline that firms up on hover. */
 export const textLink =

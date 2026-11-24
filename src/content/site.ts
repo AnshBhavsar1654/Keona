@@ -150,6 +150,15 @@ export const booking = {
   whatsapp: null as string | null,
 };
 
+/** A walk-through video supplied by the studio, stored in /public/videos. */
+export const salonTour = {
+  label: "Inside Keona",
+  title: "Take a walk through the studio.",
+  description:
+    "A little look around the calm, considered space where every appointment begins.",
+  videoSrc: "/videos/keona-salon-tour.mp4",
+} as const;
+
 export function whatsappUrl(number: string): string {
   const text = encodeURIComponent(`Hi ${business.name}, I'd like to book an appointment.`);
   return `https://wa.me/${number}?text=${text}`;

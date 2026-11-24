@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUpRightIcon, PhoneIcon } from "@phosphor-icons/react";
+import { ArrowUpRightIcon, PhoneIcon, XIcon } from "@phosphor-icons/react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Wordmark } from "@/components/wordmark";
 import { cn } from "@/lib/utils";
@@ -77,8 +77,8 @@ export function SiteHeader() {
             padding, so inner controls take 8px (nested radius rule). */}
         <div
           className={cn(
-            "relative z-10 mx-auto flex items-center justify-between gap-4 rounded-2xl border p-2 pl-3 backdrop-blur-md transition-[background-color,border-color] duration-500 lg:w-fit lg:gap-6",
-            scrolled || open ? "border-linen bg-cream/90 shadow-lg shadow-espresso/5" : "border-linen/60 bg-cream/60",
+            "relative z-20 mx-auto flex items-center justify-between gap-4 rounded-2xl border p-2 pl-3 backdrop-blur-md transition-[background-color,border-color] duration-500 lg:w-fit lg:gap-6",
+            scrolled || open ? "border-linen bg-cream/95 shadow-lg shadow-espresso/10" : "border-linen/70 bg-cream/75",
           )}
         >
           <a href="#top" aria-label={`${business.name}, back to top`} className="shrink-0 rounded-lg">
@@ -148,8 +148,16 @@ export function SiteHeader() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: EASE }}
-            className="fixed inset-0 bg-paper/95 backdrop-blur-xl lg:hidden"
+            className="fixed inset-0 z-10 bg-paper/95 backdrop-blur-xl lg:hidden"
           >
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              className="button-sm absolute right-4 top-4 z-30 inline-flex min-h-11 items-center gap-2 rounded-lg border border-linen bg-cream px-3 py-2 text-espresso shadow-sm shadow-espresso/10 transition-colors duration-300 hover:bg-sand sm:right-8"
+            >
+              <XIcon className="h-4 w-4" aria-hidden />
+              Close
+            </button>
             <nav aria-label="Mobile" className="shell flex h-full flex-col pb-8 pt-24">
               <ul className="flex flex-col">
                 {nav.map((item, index) => (

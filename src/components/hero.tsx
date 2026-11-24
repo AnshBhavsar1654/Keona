@@ -12,6 +12,7 @@ const [taglineFirst, taglineSecond] = business.tagline.split(/(?<=\.)\s+/);
 export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-24">
+      <div aria-hidden className="keona-ribbed-edge absolute inset-x-0 bottom-0 h-12 opacity-40" />
       <div className="shell grid gap-12 pb-20 pt-6 lg:grid-cols-12 lg:items-center lg:gap-12 lg:pb-24 lg:pt-10">
         {/* ---- Copy column ---- */}
         <div className="lg:col-span-6">
@@ -72,7 +73,7 @@ export function Hero() {
 
         {/* ---- Image column ---- */}
         <div {...rise(0.12)} className="animate-rise lg:col-span-6">
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-sand sm:aspect-[4/3] lg:aspect-[4/5] lg:max-h-[36rem]">
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-linen/80 bg-sand shadow-[0_24px_56px_-32px_rgba(31,63,52,0.5)] sm:aspect-[4/3] lg:aspect-[4/5] lg:max-h-[36rem]">
             <Image
               src="/images/hero-nails.webp"
               alt="A nail technician painting fine detail onto a client's nails"
@@ -81,6 +82,7 @@ export function Hero() {
               sizes="(min-width: 1024px) 45vw, 100vw"
               className="object-cover"
             />
+            <div aria-hidden className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-espresso/30 to-transparent" />
           </div>
         </div>
       </div>

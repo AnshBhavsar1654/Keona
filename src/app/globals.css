@@ -2,7 +2,7 @@
 
 /* ==========================================================================
    Keona Beauty Salon — design tokens
-   Warm ivory ground, espresso ink, plum accent, blush + taupe support.
+   Warm ivory ground, deep leaf-green ink, sage surfaces and clay accents.
    Every component references these tokens only.
 
    Type, spacing, radius and motion follow the landing-page-design skill
@@ -13,19 +13,21 @@
 
 @theme {
   /* --- Colour ------------------------------------------------------------ */
-  --color-paper: #f8f2eb; /* page ground: warm ivory */
-  --color-cream: #fcf9f5;
-  --color-sand: #efe4d8;
-  --color-linen: #e5dbd0;
-  --color-blush: #e8cbc1;
-  --color-blush-deep: #d8a99d;
-  --color-rose: #c58b7f;
+  --color-paper: #f4f2ea; /* page ground: warm limestone */
+  --color-cream: #fcfbf6;
+  --color-sand: #e4e8df;
+  --color-linen: #cad4c7;
+  --color-blush: #dfc8ba;
+  --color-blush-deep: #c89c85;
+  --color-rose: #a96f5d;
   --color-taupe: #9c8c7e; /* decoration only — never used for text */
   --color-stone: #584b42; /* secondary ink — 7.4:1 on paper */
-  --color-espresso: #2b201d; /* primary ink */
-  --color-plum: #5d2f45; /* accent */
-  --color-plum-deep: #432030;
-  --color-wine: #341a26;
+  --color-espresso: #1f3f34; /* Keona's deep storefront green */
+  --color-plum: #3d7966; /* evergreen action accent */
+  --color-plum-deep: #285646;
+  --color-wine: #19362c;
+  --color-taupe: #839589; /* decoration only — never used for text */
+  --color-stone: #405147; /* secondary ink — 7.4:1 on paper */
 
   /* --- Type family (wired to next/font) ---------------------------------- */
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
@@ -327,8 +329,18 @@
 /* Hero heading: the one place a gradient is allowed, and only on text.
    Espresso into a warm grey, the brand-tinted take on #000 → #666. */
 @utility text-hero-gradient {
-  background-image: linear-gradient(90deg, var(--color-espresso) 0%, #6f6156 100%);
+  background-image: linear-gradient(90deg, var(--color-espresso) 0%, #55796a 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* A quiet line motif echoes the ribbed reception desk. It stays limited to
+   brand moments, so content remains calm and easy to read. */
+@utility keona-ribbed-edge {
+  background-image: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-linen) 80%, transparent) 0 1px,
+    transparent 1px 7px
+  );
 }
