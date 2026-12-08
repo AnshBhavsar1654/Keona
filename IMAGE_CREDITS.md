@@ -1,10 +1,8 @@
 # Placeholder image credits
 
-The Keona Beauty Salon website ships with **placeholder photography** because the
-studio's own photographs were not available at build time. Every placeholder is
-openly licensed for commercial use. Replace each file in `public/images/` with
-the salon's own photo of the same filename, then delete the matching entry in
-`src/content/image-credits.ts` (the `/credits` page updates automatically).
+The stock images below appeared in earlier versions of the Keona Beauty Salon
+website. The current gallery uses frames from the salon's Instagram reels.
+The original reel URLs are recorded with each sample in `src/content/site.ts`.
 
 Images that require attribution (CC BY / CC BY-SA) must keep their credit line
 until they are replaced.
@@ -29,16 +27,6 @@ Candidates were pulled with `scripts/fetch-images.mjs` and `scripts/list-candida
 from [Openverse](https://openverse.org) (which indexes Wikimedia Commons, Flickr,
 StockSnap, rawpixel and others), filtered to licences that allow commercial use,
 then reviewed by hand — the automated first pick is not always right.
-
-## Replacing them
-
-```bash
-# 1. Drop the studio's photos into public/images (any filename / format).
-# 2. Point src, alt text and category at them in src/content/site.ts (galleryItems),
-#    and update the hero / About image paths in src/components/hero.tsx and about.tsx.
-# 3. Remove the entries from src/content/image-credits.ts.
-# 4. Set galleryMeta.placeholders = false in src/content/site.ts.
-```
 
 ## The logo is not a placeholder
 

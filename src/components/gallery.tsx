@@ -5,7 +5,7 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { CaretLeftIcon, CaretRightIcon, XIcon } from "@phosphor-icons/react";
 import { Reveal } from "@/components/reveal";
-import { business, galleryItems, galleryMeta, type GalleryCategory } from "@/content/site";
+import { business, galleryItems, type GalleryCategory } from "@/content/site";
 import { textLink } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
@@ -63,7 +63,7 @@ export function Gallery() {
       else if (event.key === "ArrowRight") step(1);
       else if (event.key === "ArrowLeft") step(-1);
       else if (event.key === "Tab" && dialogRef.current) {
-        const focusable = dialogRef.current.querySelectorAll<HTMLElement>("button");
+        const focusable = dialogRef.current.querySelectorAll<HTMLElement>("button, a[href]");
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
         if (!first || !last) return;
@@ -89,15 +89,12 @@ export function Gallery() {
           <div className="lg:col-span-6">
             <Reveal>
               <h2 id="gallery-heading" className="heading-2 text-espresso">
-                {galleryMeta.placeholders ? "Style inspiration" : "Keona’s gallery"}
+                Work by Keona
               </h2>
             </Reveal>
           </div>
           <div className="lg:col-span-5 lg:col-start-8">
             <Reveal delay={0.1}>
-              {galleryMeta.placeholders ? (
-                <p className="body-7 max-w-[44ch] text-stone">{galleryMeta.note}</p>
-              ) : null}
               <a
                 href={business.instagram.url}
                 target="_blank"
@@ -169,7 +166,6 @@ export function Gallery() {
             </li>
           ))}
         </motion.ul>
-
       </div>
 
       <AnimatePresence>
@@ -184,17 +180,30 @@ export function Gallery() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="dark-surface fixed inset-0 z-[60] flex items-center justify-center bg-espresso/90 p-4 backdrop-blur-sm md:p-10"
-            onClick={close}
+            onClick={(event) => {
+              if (event.target === event.currentTarget) close();
+            }}
           >
-            <div className="relative flex max-h-full w-full max-w-4xl flex-col" onClick={(event) => event.stopPropagation()}>
+            <div className="relative flex max-h-full w-full max-w-4xl flex-col">
               <div className="relative aspect-[4/5] max-h-[78dvh] w-full overflow-hidden rounded-2xl md:aspect-[4/3]">
                 <Image src={active.src} alt={active.alt} fill sizes="(min-width: 1024px) 60vw, 92vw" className="object-contain" />
               </div>
               <div className="mt-4 flex items-center justify-between gap-4 text-cream">
-                <p className="body-6">
-                  <span className="mr-3 text-brass-light">{active.category}</span>
-                  {active.alt}
-                </p>
+                <div>
+                  <p className="body-6">
+                    <span className="mr-3 text-brass-light">{active.category}</span>
+                    {active.alt}
+                  </p>
+                  <a
+                    href={active.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="title-4 mt-2 inline-flex min-h-11 items-center text-brass-light underline underline-offset-4 hover:text-cream"
+                  >
+                    Watch the original reel
+                    <span className="sr-only"> on Instagram (opens in a new tab)</span>
+                  </a>
+                </div>
                 <span aria-hidden className="caption-2 shrink-0 tabular-nums text-cream/70">
                   {(activeIndex ?? 0) + 1} / {visible.length}
                 </span>

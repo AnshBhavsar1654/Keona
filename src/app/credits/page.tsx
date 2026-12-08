@@ -8,7 +8,7 @@ import { business } from "@/content/site";
 export const metadata: Metadata = {
   title: "Image credits",
   description:
-    "Attribution for the placeholder photography used on the Keona Beauty Salon website while the studio's own photos are added.",
+    "Attribution for stock images used in earlier versions of the Keona Beauty Salon website.",
   robots: { index: false, follow: true },
 };
 
@@ -31,12 +31,11 @@ export default function CreditsPage() {
       </header>
 
       <main className="shell max-w-3xl py-16 md:py-24">
-        <p className="caption-3 text-plum">Placeholder photography</p>
+        <p className="caption-3 text-plum">Stock photography archive</p>
         <h1 className="heading-2 mt-3 text-espresso">Image credits</h1>
         <p className="body-7 mt-6 text-stone">
-          The salon&rsquo;s own photographs are still being gathered, so the gallery currently uses openly
-          licensed images as placeholders. Each one is listed below with its author and licence. As the
-          studio&rsquo;s photography is added, the matching entries below are removed.
+          These openly licensed images appeared in earlier versions of the site. The current gallery
+          uses frames from the salon&rsquo;s own reels, with a link to each original.
         </p>
 
         <ul className="mt-12 space-y-6">

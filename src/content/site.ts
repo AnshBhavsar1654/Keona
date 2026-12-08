@@ -402,31 +402,40 @@ export const servicesMeta = {
 export type GalleryCategory = "Nails" | "Hair" | "Skin" | "Bridal";
 
 export interface GalleryItem {
-  /** File in /public/images. Swap for the salon's own photograph. */
+  /** Locally hosted gallery image derived from the linked post. */
   src: string;
   alt: string;
   category: GalleryCategory;
+  sourceUrl: string;
 }
 
-/**
- * Gallery. These are openly-licensed PLACEHOLDERS (see IMAGE_CREDITS.md), so
- * alt text describes what is in the photo and never claims it is Keona's
- * work. Replace each with the salon's own photograph and update its alt text.
- *
- * The hero photograph is kept separate from the gallery.
- */
+/** Selected frames from reels published by Keona Beauty Salon. */
 export const galleryItems: GalleryItem[] = [
-  { src: "/images/work-nails-1.webp", alt: "A gloved nail technician shaping an extension on a nail form", category: "Nails" },
-  { src: "/images/work-hair.webp", alt: "A stylist pinning a curled bridal updo, in black and white", category: "Bridal" },
-  { src: "/images/work-makeup.jpg", alt: "A makeup brush resting on a palette of blush and rose shades", category: "Bridal" },
-  { src: "/images/work-skin.jpg", alt: "A smiling woman in a towel with a dab of face cream on her cheek", category: "Skin" },
+  {
+    src: "/images/keona-pink-blue-nails.webp",
+    alt: "Pink and navy nail art with gold trim and pearl details",
+    category: "Nails",
+    sourceUrl: "https://www.instagram.com/reel/DfJ98UBKpcI/",
+  },
+  {
+    src: "/images/keona-layered-hair.webp",
+    alt: "A stylist shows off a client’s shoulder-length layers and curled ends",
+    category: "Hair",
+    sourceUrl: "https://www.instagram.com/reel/DfUKzJAqm8j/",
+  },
+  {
+    src: "/images/keona-sheer-manicure.webp",
+    alt: "A sheer pink manicure with softly shaded white tips",
+    category: "Nails",
+    sourceUrl: "https://www.instagram.com/reel/DgW7xzWKeRw/",
+  },
+  {
+    src: "/images/keona-pedicure.webp",
+    alt: "A Keona nail technician working on a pedicure beside the foot bath",
+    category: "Nails",
+    sourceUrl: "https://www.instagram.com/reel/Df4lxOCqDe8/",
+  },
 ];
-
-/** Set `placeholders: false` once the salon's own photography is in. */
-export const galleryMeta = {
-  placeholders: true,
-  note: "Reference photos for nails, skin care and bridal looks.",
-};
 
 export interface Review {
   /** The reviewer's words, verbatim. Omitted passages are marked with "…". */
@@ -552,7 +561,6 @@ export const needsConfirmation: string[] = [
   "Address wording: the Instagram caption says “Shop No. 2 & 3, Ayunum Greens … SMVS Road, Randesan”; Google lists “Shop-3, Ayunam Greens, near Raysan Road, Kudasan, Gandhinagar 382426”. Pick one and use it everywhere.",
   "Bridal and makeup are not on the final price list (they come from the Instagram bio and client reviews). Confirm they are still offered.",
   "Which phone number (if either) is on WhatsApp.",
-  "The studio's own photography to replace the placeholders in /public/images.",
   "A vector (SVG/EPS) version of the logo — the site currently renders the supplied raster artwork (see `business.logo`).",
   "The production domain (NEXT_PUBLIC_SITE_URL).",
   "Owner names: “Komal and Kosha” come from a Google review. Confirm spelling, and anything they want said about themselves.",

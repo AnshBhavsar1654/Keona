@@ -113,24 +113,19 @@ Handy switches in the same file:
   the owner confirms which number is on WhatsApp.
 - `serviceCategories` / `combos` — the full menu from the salon's final price list (Nov 2026).
   By the owner's choice no prices are published: every treatment is quoted on enquiry.
-- `galleryMeta.placeholders` — set `false` once the studio's own photographs are in, which hides
-  the "placeholder photography" note.
 - `reviews` — the rating, count and `asOf` date come from the Google Business Profile; refresh
   them periodically.
 
 ## Photography
 
-The gallery currently uses **openly-licensed placeholder images** (CC0 / CC-BY / CC-BY-SA) while
-the studio's own photographs are gathered. They are honestly labelled as placeholders on the page
-and listed, with author and licence, on the `/credits` route.
+The gallery uses locally hosted stills from Keona's Instagram reels. Each image opens with a link
+to the original reel.
 
-- Sources, licences and authors: [`IMAGE_CREDITS.md`](IMAGE_CREDITS.md) and
-  [`src/content/image-credits.ts`](src/content/image-credits.ts).
-- To replace an image: drop the new file into `public/images/`, update its entry in
-  `galleryItems` (`src/content/site.ts`), and write honest `alt` text that describes the photo.
-  Remove the matching row from `IMAGE_CREDITS.md` / `image-credits.ts` when its placeholder is gone.
+- To add a sample, put the image in `public/images/` and add its path, alt text, category and
+  original post URL to `galleryItems` in `src/content/site.ts`.
+- Credits for the earlier stock images are archived in [`IMAGE_CREDITS.md`](IMAGE_CREDITS.md)
+  and on the `/credits` route.
 - The hero uses a still from the salon's own walk-through video, which also plays in the Studio section.
-- When every placeholder is replaced, set `galleryMeta.placeholders = false`.
 
 ## Brand & logo
 
@@ -189,7 +184,6 @@ omitted until confirmed. (Also mirrored in `needsConfirmation` in `src/content/s
 2. **Bridal and makeup** — not on the final price list (they come from the Instagram bio and
    client reviews). Confirm they are still offered.
 3. **Which phone number (if either) is on WhatsApp.**
-4. **The studio's own photography** to replace the placeholders.
 5. **A vector (SVG/EPS) version of the logo** — the site renders the supplied raster artwork.
 6. **The production domain** (`NEXT_PUBLIC_SITE_URL`).
 7. **Owner names**: "Komal and Kosha" come from a Google review. Confirm the spelling and anything they want said about themselves.

@@ -1,4 +1,4 @@
-import { business, faqs, galleryItems, galleryMeta, serviceCategories, site } from "@/content/site";
+import { business, faqs, galleryItems, serviceCategories, site } from "@/content/site";
 
 /** Absolute base URL for canonical/OG tags. */
 const baseUrl = site.url.replace(/\/$/, "");
@@ -20,9 +20,7 @@ export function structuredData() {
     slogan: business.tagline,
     url: baseUrl,
     logo: `${baseUrl}${business.logo.full.src}`,
-    // Placeholder stock photos are not the salon's own, so they are not
-    // offered to search engines as images of the business.
-    ...(galleryMeta.placeholders ? {} : { image: galleryItems.map((item) => `${baseUrl}${item.src}`) }),
+    image: galleryItems.map((item) => `${baseUrl}${item.src}`),
     telephone: business.phones.map((phone) => phone.tel),
     sameAs: [business.instagram.url],
     hasMap: business.maps.shareUrl,
