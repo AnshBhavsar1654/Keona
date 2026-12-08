@@ -21,12 +21,11 @@ export function Visit() {
       <div className="shell section-y grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Reveal>
-            <p className="caption-3 text-plum">{booking.primaryLabel}</p>
-            <h2 id="contact-heading" className="heading-2 mt-3 max-w-[16ch] text-espresso">
-              Come and see us in Randesan.
+            <h2 id="contact-heading" className="heading-2 text-espresso">
+              Book your visit
             </h2>
             <p className="body-7 mt-6 max-w-[42ch] text-stone">
-              Book with a quick call or a message on Instagram, whichever is easier for you.
+              Call or message us on Instagram with the treatment you’d like. We’ll confirm pricing and find a time with you.
             </p>
           </Reveal>
 
@@ -58,7 +57,7 @@ export function Visit() {
           <Reveal delay={0.16}>
             <ul className="mt-12 flex flex-col gap-8">
               <li className="flex gap-4">
-                <MapPinIcon className="mt-0.5 h-5 w-5 shrink-0 text-rose" aria-hidden />
+                <MapPinIcon className="mt-0.5 h-5 w-5 shrink-0 text-bronze" aria-hidden />
                 <div>
                   <h3 className={detailLabel}>The studio</h3>
                   <address className="body-3 mt-2 not-italic text-espresso">
@@ -82,9 +81,9 @@ export function Visit() {
               </li>
 
               <li className="flex gap-4">
-                <PhoneIcon className="mt-0.5 h-5 w-5 shrink-0 text-rose" aria-hidden />
+                <PhoneIcon className="mt-0.5 h-5 w-5 shrink-0 text-bronze" aria-hidden />
                 <div>
-                  <h3 className={detailLabel}>Call or message</h3>
+                  <h3 className={detailLabel}>Salon phone numbers</h3>
                   <div className="body-3 mt-2 flex flex-col gap-1 text-espresso">
                     {business.phones.map((phone) => (
                       <a
@@ -95,20 +94,12 @@ export function Visit() {
                         {phone.label}
                       </a>
                     ))}
-                    <a
-                      href={business.instagram.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-fit transition-colors duration-300 hover:text-plum"
-                    >
-                      {business.instagram.handle}
-                    </a>
                   </div>
                 </div>
               </li>
 
               <li className="flex gap-4">
-                <ClockIcon className="mt-0.5 h-5 w-5 shrink-0 text-rose" aria-hidden />
+                <ClockIcon className="mt-0.5 h-5 w-5 shrink-0 text-bronze" aria-hidden />
                 <div>
                   <h3 className={detailLabel}>Opening hours</h3>
                   <dl className="body-3 mt-2 text-espresso">

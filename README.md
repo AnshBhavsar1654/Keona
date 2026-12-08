@@ -90,18 +90,17 @@ npm run build && npm start       # or: bun run build && bun start
 hard-code an address, phone number, price or claim — they read from there. To change wording,
 hours, services, the gallery or the reviews, edit that file.
 
-Each fact has one home on the page, and it is not repeated anywhere else — don't reintroduce a
-second copy when editing. The one deliberate exception is the contact block: stated in full in
-Contact, repeated as a footer NAP, and previewed as the phone + address pair in the hero.
+The homepage leads with the salon's location and specialties, then the treatment menu,
+studio tour, gallery, reviews, FAQ and booking details.
 
 | Fact | Stated in |
 | --- | --- |
-| Studio introduction | Hero lede (`business.shortDescription`) |
-| Phone and address | Hero (above the fold), then in full in Contact — plus the NAP repeat in the footer |
+| Studio introduction | Hero lede (`business.heroDescription`) |
+| Phone and address | The hero shows the neighbourhood and city. Booking and the footer list the full details. |
 | Hours | Contact, summarised in the footer |
-| Instagram handle | Contact, footer |
-| Treatments and the price note | Services (overview), Menu (every treatment, prices on request) |
-| Rating and review extracts | Reviews |
+| Instagram | Booking and footer |
+| Treatments and the price note | Salon services, grouped under Hair, Skin, Nails and Bridal |
+| Rating and review extracts | The hero links to Reviews, where the extracts appear. |
 | Logo, tagline, promise | Masthead/footer artwork; the promise is quoted once, in About |
 
 There is no scrolling brand marquee: it only restated the tagline, the specialities and the
@@ -130,8 +129,7 @@ and listed, with author and licence, on the `/credits` route.
 - To replace an image: drop the new file into `public/images/`, update its entry in
   `galleryItems` (`src/content/site.ts`), and write honest `alt` text that describes the photo.
   Remove the matching row from `IMAGE_CREDITS.md` / `image-credits.ts` when its placeholder is gone.
-- No photograph is used twice: the hero frame and the About frame have their own files, so
-  `galleryItems` holds only the four left over. Keep it that way when adding the studio's own work.
+- The hero uses a still from the salon's own walk-through video, which also plays in the Studio section.
 - When every placeholder is replaced, set `galleryMeta.placeholders = false`.
 
 ## Brand & logo
@@ -161,7 +159,7 @@ lockup exists, swap the PNGs for it.
 
 - Semantic landmarks, one `h1`, a skip link, visible focus rings, keyboard-operable gallery
   lightbox (arrows, Escape, focus trap, focus restore) and mobile menu.
-- Colour pairs meet WCAG AA; body text is ~7.4:1 on the page ground.
+- Standard body text meets WCAG AA contrast on the limestone, ivory and sage surfaces.
 - Motion respects `prefers-reduced-motion`; the hero renders without JavaScript.
 - `metadata` + Open Graph (generated share card at `opengraph-image.tsx`), `robots.txt`,
   `sitemap.xml`, and LocalBusiness JSON-LD in [`src/lib/structured-data.ts`](src/lib/structured-data.ts)

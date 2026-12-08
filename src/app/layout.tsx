@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { fontVariables } from "@/lib/fonts";
 import { faqStructuredData, structuredData } from "@/lib/structured-data";
+import { brandColors } from "@/lib/ui";
 import { business, site } from "@/content/site";
 import "./globals.css";
 
@@ -51,7 +52,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4f2ea",
+  themeColor: brandColors.paper,
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,

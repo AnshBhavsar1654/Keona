@@ -71,8 +71,10 @@ export const business = {
 
   /** Instagram bio: "Hair • Skin • Nails • Bridal". */
   specialities: ["Hair", "Skin", "Nails", "Bridal"] as const,
+  neighbourhood: "Randesan",
+  heroDescription: "Haircuts and colour, facials, nail art and bridal makeup.",
 
-  /** One-line description used in the hero and metadata. */
+  /** One-line description for structured data. */
   shortDescription:
     "A hair, skin, nails and bridal studio in Randesan, Gandhinagar, with an eye for the detail that makes a finish feel luxurious.",
 
@@ -152,10 +154,7 @@ export const booking = {
 
 /** A walk-through video supplied by the studio, stored in /public/videos. */
 export const salonTour = {
-  label: "Inside Keona",
-  title: "Take a walk through the studio.",
-  description:
-    "A little look around the calm, considered space where every appointment begins.",
+  label: "A video tour of Keona Beauty Salon",
   videoSrc: "/videos/keona-salon-tour.mp4",
 } as const;
 
@@ -397,13 +396,7 @@ export const combos = [
 ];
 
 export const servicesMeta = {
-  /** Shown wherever a price would otherwise appear. */
-  priceLabel: "Prices on request",
-  note:
-    "Every treatment is quoted for you, as rates depend on hair length, nail length and skin type. Call or message the studio for a price and a time that suits you.",
-  /** Shown beside the full menu. */
-  menuNote:
-    "Prices are shared on enquiry, since they depend on hair length, nail length, skin type and the products used. Call or message and the studio will quote for you.",
+  menuNote: "Expand a category to see treatments. Prices are available on request.",
 };
 
 export type GalleryCategory = "Nails" | "Hair" | "Skin" | "Bridal";
@@ -420,9 +413,7 @@ export interface GalleryItem {
  * alt text describes what is in the photo and never claims it is Keona's
  * work. Replace each with the salon's own photograph and update its alt text.
  *
- * No photograph appears twice on the page: `hero-nails.webp` is the hero
- * frame and `work-nails-2.jpg` is the one beside the About copy, so neither
- * is repeated here.
+ * The hero photograph is kept separate from the gallery.
  */
 export const galleryItems: GalleryItem[] = [
   { src: "/images/work-nails-1.webp", alt: "A gloved nail technician shaping an extension on a nail form", category: "Nails" },
@@ -434,7 +425,7 @@ export const galleryItems: GalleryItem[] = [
 /** Set `placeholders: false` once the salon's own photography is in. */
 export const galleryMeta = {
   placeholders: true,
-  note: "Preview gallery: placeholder photography, to be replaced with the studio's own work.",
+  note: "Reference photos for nails, skin care and bridal looks.",
 };
 
 export interface Review {
@@ -500,26 +491,6 @@ export const reviews = {
 };
 
 /**
- * How booking works. Every step restates a verified fact above: the booking
- * channels (Instagram bio), the "find a time that suits you" line from
- * `servicesMeta`, and the address and hours from the Business Profile.
- */
-export const bookingSteps = [
-  {
-    title: "Call or message",
-    body: `Ring ${business.phones[0].label} or send a DM to ${business.instagram.handle}.`,
-  },
-  {
-    title: "Pick your treatment and time",
-    body: "Tell the studio what you would like and find a slot that suits you. Ask for a price while you are at it.",
-  },
-  {
-    title: "Visit the studio",
-    body: `Come to ${business.address.line1}, ${business.address.line3}. Open every day, 10:30 am to 7 pm.`,
-  },
-];
-
-/**
  * Frequently asked questions. Answers only restate facts already in this
  * file, so they stay correct when the facts above are updated. Also emitted
  * as FAQPage structured data (see lib/structured-data.ts).
@@ -527,7 +498,7 @@ export const bookingSteps = [
 export const faqs: { question: string; answer: string }[] = [
   {
     question: "How do I book an appointment?",
-    answer: `Call ${business.phones[0].label} or ${business.phones[1].label}, or message ${business.instagram.handle} on Instagram. There is no online booking form, so a call or a DM is the quickest way in.`,
+    answer: `Call ${business.phones[0].label} or ${business.phones[1].label}, or message ${business.instagram.handle} on Instagram with the treatment you’d like and your preferred time.`,
   },
   {
     question: "What are your opening hours?",
@@ -543,9 +514,7 @@ export const faqs: { question: string; answer: string }[] = [
   },
   {
     question: "Which treatments do you offer?",
-    answer: `${serviceCategories
-      .map((category) => `${category.name}: ${category.groups.map((group) => group.name.toLowerCase()).join(", ")}`)
-      .join(". ")}. The full menu is on this page.`,
+    answer: "We offer hair, skin, nails and bridal services. Open a category in the salon services menu to see individual treatments and combos.",
   },
   {
     question: "Do you do bridal looks?",
@@ -559,12 +528,10 @@ export const faqs: { question: string; answer: string }[] = [
 
 export const nav = [
   { label: "Services", href: "#services" },
-  { label: "Menu", href: "#menu" },
+  { label: "Studio", href: "#about" },
   { label: "Gallery", href: "#gallery" },
-  { label: "About", href: "#about" },
   { label: "Reviews", href: "#reviews" },
   { label: "FAQ", href: "#faq" },
-  { label: "Contact", href: "#contact" },
 ];
 
 export const site = {

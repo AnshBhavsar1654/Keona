@@ -2,8 +2,13 @@
   "decisions": [
     {
       "area": "brand palette",
-      "choice": "Use the salon's deep storefront green as the primary ink, layered with pale sage surfaces, warm ivory ground, and muted clay details.",
-      "source": "Salon storefront and reception reference images supplied by the owner"
+      "choice": "Use deep storefront green for buttons and dark sections, warm limestone and ivory as the main surfaces, and sage for the service and review sections. Take the bronze and brass accents from the logo.",
+      "source": "Keona studio walk-through video and the salon's original logo artwork"
+    },
+    {
+      "area": "hero photograph",
+      "choice": "Use a still of the reception desk, green styling chairs and lit mirrors as the lead image.",
+      "source": "Keona studio walk-through at 00:37.3"
     },
     {
       "area": "surface language",
@@ -12,7 +17,7 @@
     },
     {
       "area": "salon tour",
-      "choice": "Place the studio walk-through video after the About section as a native, muted looping player with playback controls.",
+      "choice": "Place the studio walk-through video in the Studio section as a native, muted looping player with playback controls.",
       "source": "Instagram reel supplied by the owner"
     }
   ]

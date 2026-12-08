@@ -25,7 +25,7 @@ export function Reviews() {
               <p className="flex items-center gap-4">
                 <span className="heading-2 tabular-nums text-espresso">{reviews.rating.toFixed(1)}</span>
                 <span className="sr-only">out of 5 stars</span>
-                <span aria-hidden className="flex gap-1 text-plum">
+                <span aria-hidden className="flex gap-1 text-bronze">
                   {Array.from({ length: 5 }, (_, index) => (
                     <StarIcon key={index} weight="fill" className="h-4 w-4" />
                   ))}
@@ -50,13 +50,13 @@ export function Reviews() {
               <Reveal delay={(index % 2) * 0.08}>
                 <figure className="rounded-3xl border border-linen bg-cream p-6">
                   <div className="flex items-center justify-between gap-4">
-                    <span aria-hidden className="flex gap-0.5 text-plum">
+                    <span aria-hidden className="flex gap-0.5 text-bronze">
                       {Array.from({ length: 5 }, (_, star) => (
                         <StarIcon key={star} weight="fill" className="h-4 w-4" />
                       ))}
                     </span>
                     <span className="sr-only">Rated 5 out of 5.</span>
-                    <QuotesIcon weight="fill" className="h-6 w-6 text-blush-deep" aria-hidden />
+                    <QuotesIcon weight="fill" className="h-6 w-6 text-brass" aria-hidden />
                   </div>
                   <blockquote className="mt-4">
                     <p className="body-3 text-espresso">{review.quote}</p>
@@ -64,7 +64,7 @@ export function Reviews() {
                   <figcaption className="mt-6 flex items-center gap-3">
                     <span
                       aria-hidden
-                      className="title-4 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blush/60 text-plum"
+                      className="title-4 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brass-light/45 text-bronze"
                     >
                       {review.author.charAt(0)}
                     </span>

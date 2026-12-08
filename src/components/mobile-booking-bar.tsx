@@ -12,9 +12,9 @@ const secondary = `${action} border border-cream/25 text-cream hover:bg-cream/10
  */
 export function MobileBookingBar() {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 bg-espresso/95 backdrop-blur-md md:hidden">
+    <div className="dark-surface fixed inset-x-0 bottom-0 z-40 bg-espresso/95 backdrop-blur-md md:hidden">
       <div className="shell flex items-center gap-3 pt-3" style={{ paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}>
-        <a href={`tel:${booking.phone.tel}`} className={`${action} flex-1 bg-cream text-espresso hover:bg-blush`}>
+        <a href={`tel:${booking.phone.tel}`} className={`${action} flex-1 bg-cream text-espresso hover:bg-brass-light`}>
           <PhoneIcon className="h-4 w-4" aria-hidden />
           Call to book
         </a>

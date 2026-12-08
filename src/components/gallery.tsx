@@ -5,7 +5,8 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { CaretLeftIcon, CaretRightIcon, XIcon } from "@phosphor-icons/react";
 import { Reveal } from "@/components/reveal";
-import { galleryItems, galleryMeta, type GalleryCategory } from "@/content/site";
+import { business, galleryItems, galleryMeta, type GalleryCategory } from "@/content/site";
+import { textLink } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 type Filter = "All" | GalleryCategory;
@@ -87,18 +88,25 @@ export function Gallery() {
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6">
             <Reveal>
-              <p className="caption-3 text-plum">Gallery</p>
-              <h2 id="gallery-heading" className="heading-2 mt-3 max-w-[16ch] text-espresso">
-                The work, up close.
+              <h2 id="gallery-heading" className="heading-2 text-espresso">
+                {galleryMeta.placeholders ? "Style inspiration" : "Keona’s gallery"}
               </h2>
             </Reveal>
           </div>
           <div className="lg:col-span-5 lg:col-start-8">
             <Reveal delay={0.1}>
-              <p className="body-7 max-w-[44ch] text-stone">
-                Sets, colour and finishes. Tap any image to see it full size, and follow the studio on Instagram for
-                the latest work.
-              </p>
+              {galleryMeta.placeholders ? (
+                <p className="body-7 max-w-[44ch] text-stone">{galleryMeta.note}</p>
+              ) : null}
+              <a
+                href={business.instagram.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${textLink} min-h-11`}
+              >
+                See Keona’s latest work on Instagram
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
             </Reveal>
           </div>
         </div>
@@ -154,7 +162,7 @@ export function Gallery() {
                   aria-hidden
                   className="caption-2 absolute inset-x-0 bottom-0 translate-y-2 bg-espresso/75 p-4 text-cream opacity-0 transition-[opacity,transform] duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
                 >
-                  <span className="caption-3 mb-1 block text-blush">{item.category}</span>
+                  <span className="caption-3 mb-1 block text-brass-light">{item.category}</span>
                   {item.alt}
                 </span>
               </button>
@@ -162,9 +170,6 @@ export function Gallery() {
           ))}
         </motion.ul>
 
-        {galleryMeta.placeholders ? (
-          <p className="caption-2 mt-6 max-w-[52ch] text-stone">{galleryMeta.note}</p>
-        ) : null}
       </div>
 
       <AnimatePresence>
@@ -178,7 +183,7 @@ export function Gallery() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-[60] flex items-center justify-center bg-espresso/90 p-4 backdrop-blur-sm md:p-10"
+            className="dark-surface fixed inset-0 z-[60] flex items-center justify-center bg-espresso/90 p-4 backdrop-blur-sm md:p-10"
             onClick={close}
           >
             <div className="relative flex max-h-full w-full max-w-4xl flex-col" onClick={(event) => event.stopPropagation()}>
@@ -187,7 +192,7 @@ export function Gallery() {
               </div>
               <div className="mt-4 flex items-center justify-between gap-4 text-cream">
                 <p className="body-6">
-                  <span className="mr-3 text-blush">{active.category}</span>
+                  <span className="mr-3 text-brass-light">{active.category}</span>
                   {active.alt}
                 </p>
                 <span aria-hidden className="caption-2 shrink-0 tabular-nums text-cream/70">

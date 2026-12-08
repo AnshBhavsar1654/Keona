@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import { business } from "@/content/site";
+import { brandColors } from "@/lib/ui";
 
 export const alt = `${business.name} — ${business.tagline}`;
 export const size = { width: 1200, height: 630 };
@@ -28,12 +29,12 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 84px",
-          background: "#f8f2eb",
-          color: "#2b201d",
+          background: brandColors.paper,
+          color: brandColors.espresso,
           fontFamily: "Georgia, serif",
         }}
       >
-        <div style={{ display: "flex", fontSize: 22, letterSpacing: 8, textTransform: "uppercase", color: "#6f6156" }}>
+        <div style={{ display: "flex", fontSize: 22, letterSpacing: 8, textTransform: "uppercase", color: brandColors.stone }}>
           Randesan · Gandhinagar
         </div>
 
@@ -41,7 +42,7 @@ export default function OpengraphImage() {
           <div style={{ display: "flex", flexDirection: "column", maxWidth: 560 }}>
             <div style={{ fontSize: 58, lineHeight: 1.08 }}>Luxury beauty.</div>
             <div style={{ fontSize: 58, lineHeight: 1.08 }}>Effortless confidence.</div>
-            <div style={{ marginTop: 24, fontSize: 26, color: "#5d2f45" }}>
+            <div style={{ marginTop: 24, fontSize: 26, color: brandColors.bronze }}>
               {business.specialities.join(" · ")}
             </div>
           </div>
@@ -49,7 +50,7 @@ export default function OpengraphImage() {
           <img src={logoSrc} width={logoWidth} height={logoHeight} alt="" />
         </div>
 
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", fontSize: 22, color: "#6f6156" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", fontSize: 22, color: brandColors.stone }}>
           <div>{business.hours.summary}</div>
           <div>{business.instagram.handle}</div>
         </div>

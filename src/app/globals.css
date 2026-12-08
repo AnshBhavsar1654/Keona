@@ -2,7 +2,7 @@
 
 /* ==========================================================================
    Keona Beauty Salon — design tokens
-   Warm ivory ground, deep leaf-green ink, sage surfaces and clay accents.
+   Warm limestone, sage cabinetry, storefront green and the logo's brass.
    Every component references these tokens only.
 
    Type, spacing, radius and motion follow the landing-page-design skill
@@ -13,21 +13,16 @@
 
 @theme {
   /* --- Colour ------------------------------------------------------------ */
-  --color-paper: #f4f2ea; /* page ground: warm limestone */
-  --color-cream: #fcfbf6;
-  --color-sand: #e4e8df;
-  --color-linen: #cad4c7;
-  --color-blush: #dfc8ba;
-  --color-blush-deep: #c89c85;
-  --color-rose: #a96f5d;
-  --color-taupe: #9c8c7e; /* decoration only — never used for text */
-  --color-stone: #584b42; /* secondary ink — 7.4:1 on paper */
-  --color-espresso: #1f3f34; /* Keona's deep storefront green */
-  --color-plum: #3d7966; /* evergreen action accent */
-  --color-plum-deep: #285646;
-  --color-wine: #19362c;
-  --color-taupe: #839589; /* decoration only — never used for text */
-  --color-stone: #405147; /* secondary ink — 7.4:1 on paper */
+  --color-paper: #f5f0e7;
+  --color-cream: #fffaf1;
+  --color-sand: #dce1d5;
+  --color-linen: #c0c5b5;
+  --color-stone: #46483d;
+  --color-espresso: #243f35;
+  --color-plum: #365744;
+  --color-bronze: #775434; /* accent ink on light surfaces */
+  --color-brass: #ad8356; /* decorative metal finish */
+  --color-brass-light: #e7c99e; /* accent ink on dark surfaces */
 
   /* --- Type family (wired to next/font) ---------------------------------- */
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
@@ -117,7 +112,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-plum);
+    outline: 2px solid var(--focus-ring, var(--color-plum));
     outline-offset: 2px;
   }
 
@@ -326,13 +321,9 @@
   font-weight: 400;
 }
 
-/* Hero heading: the one place a gradient is allowed, and only on text.
-   Espresso into a warm grey, the brand-tinted take on #000 → #666. */
-@utility text-hero-gradient {
-  background-image: linear-gradient(90deg, var(--color-espresso) 0%, #55796a 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* Keep keyboard focus visible against the storefront green. */
+@utility dark-surface {
+  --focus-ring: var(--color-brass-light);
 }
 
 /* A quiet line motif echoes the ribbed reception desk. It stays limited to

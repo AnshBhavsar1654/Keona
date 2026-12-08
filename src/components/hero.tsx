@@ -1,52 +1,31 @@
 import Image from "next/image";
-import { ArrowRightIcon, MapPinIcon, PhoneIcon, StarIcon } from "@phosphor-icons/react/ssr";
+import { ArrowRightIcon, MapPinIcon, StarIcon } from "@phosphor-icons/react/ssr";
 import { booking, business, reviews } from "@/content/site";
-import { buttonPrimary } from "@/lib/ui";
+import { buttonPrimary, textLink } from "@/lib/ui";
 
 /** Staggered CSS entrance — no JS, so the hero (and its LCP image) paints immediately. */
 const rise = (delay: number) => ({ style: { animationDelay: `${delay}s` } });
-
-/** The tagline, broken where the thought breaks: one idea per line. */
-const [taglineFirst, taglineSecond] = business.tagline.split(/(?<=\.)\s+/);
 
 export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-24">
       <div aria-hidden className="keona-ribbed-edge absolute inset-x-0 bottom-0 h-12 opacity-40" />
-      <div className="shell grid gap-12 pb-20 pt-6 lg:grid-cols-12 lg:items-center lg:gap-12 lg:pb-24 lg:pt-10">
+      <div className="shell grid gap-8 pb-16 pt-6 lg:grid-cols-12 lg:items-center lg:gap-12 lg:pb-24 lg:pt-10">
         {/* ---- Copy column ---- */}
         <div className="lg:col-span-6">
-          {/* Proof signal: the live Google rating, linked to its source. */}
-          <a
-            {...rise(0)}
-            href={reviews.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="animate-rise caption-1 inline-flex items-center gap-2 rounded-full border border-linen bg-cream/70 px-3 py-1 text-stone transition-colors duration-300 hover:border-stone/40 hover:text-espresso"
-          >
-            <span aria-hidden className="flex gap-0.5 text-plum">
-              {Array.from({ length: 5 }, (_, index) => (
-                <StarIcon key={index} weight="fill" className="h-3 w-3" />
-              ))}
-            </span>
-            <span>
-              <span className="text-espresso">{reviews.rating.toFixed(1)}</span> from {reviews.count} Google reviews
-            </span>
-            <span className="sr-only">(opens in a new tab)</span>
-          </a>
-
-          <h1 {...rise(0.06)} className="animate-rise heading-1 text-hero-gradient mt-6 max-w-[680px] pb-1">
-            {taglineFirst}
-            <br />
-            {taglineSecond}
+          <p {...rise(0)} className="motion-safe:animate-rise body-6 flex items-center gap-2 text-stone">
+            <MapPinIcon className="size-4 text-bronze" aria-hidden />
+            {business.neighbourhood}, {business.address.city}
+          </p>
+          <h1 {...rise(0.06)} className="motion-safe:animate-rise heading-1 mt-3 text-espresso">
+            {business.name}
           </h1>
 
-          <p {...rise(0.12)} className="animate-rise body-7 mt-6 max-w-[680px] text-stone">
-            {business.shortDescription}
+          <p {...rise(0.12)} className="motion-safe:animate-rise body-7 mt-4 max-w-[42ch] text-stone">
+            {business.heroDescription}
           </p>
 
-          {/* One primary action above the fold. */}
-          <div {...rise(0.18)} className="animate-rise mt-8">
+          <div {...rise(0.18)} className="motion-safe:animate-rise mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <a href="#contact" className={`${buttonPrimary} group w-full sm:w-auto`}>
               {booking.primaryLabel}
               <ArrowRightIcon
@@ -54,35 +33,32 @@ export function Hero() {
                 aria-hidden
               />
             </a>
+            <a href="#services" className={`${textLink} min-h-11`}>Explore services</a>
           </div>
 
-          <ul {...rise(0.24)} className="animate-rise body-6 mt-8 flex flex-col gap-3 text-stone sm:flex-row sm:gap-6">
-            <li className="flex items-center gap-2">
-              <PhoneIcon className="h-4 w-4 shrink-0 text-rose" aria-hidden />
-              <a href={`tel:${booking.phone.tel}`} className="text-espresso transition-colors duration-300 hover:text-plum">
-                <span className="sr-only">Call the studio on </span>
-                {booking.phone.label}
-              </a>
-            </li>
-            <li className="flex items-center gap-2">
-              <MapPinIcon className="h-4 w-4 shrink-0 text-rose" aria-hidden />
-              {business.address.line3}, {business.address.city}
-            </li>
-          </ul>
+          <a
+            {...rise(0.24)}
+            href="#reviews"
+            className="motion-safe:animate-rise body-6 mt-4 inline-flex min-h-11 items-center gap-2 text-stone transition-colors duration-300 hover:text-plum"
+          >
+            <StarIcon weight="fill" className="size-4 text-bronze" aria-hidden />
+            {reviews.rating.toFixed(1)} out of 5 from {reviews.count} Google reviews
+          </a>
         </div>
 
         {/* ---- Image column ---- */}
-        <div {...rise(0.12)} className="animate-rise lg:col-span-6">
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-linen/80 bg-sand shadow-[0_24px_56px_-32px_rgba(31,63,52,0.5)] sm:aspect-[4/3] lg:aspect-[4/5] lg:max-h-[36rem]">
-            <Image
-              src="/images/hero-nails.webp"
-              alt="A nail technician painting fine detail onto a client's nails"
-              fill
-              priority
-              sizes="(min-width: 1024px) 45vw, 100vw"
-              className="object-cover"
-            />
-            <div aria-hidden className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-espresso/30 to-transparent" />
+        <div {...rise(0.12)} className="motion-safe:animate-rise lg:col-span-6">
+          <div className="rounded-3xl border border-brass/45 bg-cream p-2 shadow-xl shadow-espresso/10">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-sand lg:aspect-[5/4]">
+              <Image
+                src="/images/keona-studio.webp"
+                alt="Inside Keona, with green styling chairs, lit mirrors and a fluted reception desk"
+                fill
+                preload
+                sizes="(min-width: 1280px) 550px, (min-width: 1024px) 45vw, 100vw"
+                className="object-cover object-[58%_center]"
+              />
+            </div>
           </div>
         </div>
       </div>

@@ -20,7 +20,7 @@ export default function NotFound() {
 
       <main className="shell flex flex-1 flex-col justify-center pb-24">
         <p className="caption-3 text-plum">Error 404</p>
-        <h1 className="heading-1 text-hero-gradient mt-4 max-w-[680px] pb-1">
+        <h1 className="heading-1 mt-4 max-w-[680px] pb-1 text-espresso">
           This page has
           <br />
           slipped out of the chair.

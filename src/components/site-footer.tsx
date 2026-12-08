@@ -4,12 +4,12 @@ import { Wordmark } from "@/components/wordmark";
 import { business, nav } from "@/content/site";
 
 const year = new Date().getFullYear();
-const columnLabel = "caption-3 text-blush";
+const columnLabel = "caption-3 text-brass-light";
 const footerLink = "w-fit text-cream/75 transition-colors duration-300 hover:text-cream";
 
 export function SiteFooter() {
   return (
-    <footer className="relative overflow-hidden bg-espresso pb-[calc(5rem+env(safe-area-inset-bottom))] text-cream md:pb-0">
+    <footer className="dark-surface relative overflow-hidden bg-espresso pb-[calc(5rem+env(safe-area-inset-bottom))] text-cream md:pb-0">
       <div aria-hidden className="keona-ribbed-edge absolute inset-x-0 top-0 h-10 opacity-25" />
       <div className="shell py-16 md:py-20">
         <div className="grid gap-12 lg:grid-cols-12">
@@ -21,7 +21,7 @@ export function SiteFooter() {
               href={business.instagram.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="body-5 mt-6 inline-flex items-center gap-2 text-blush transition-colors duration-300 hover:text-cream"
+              className="body-5 mt-6 inline-flex items-center gap-2 text-brass-light transition-colors duration-300 hover:text-cream"
             >
               <InstagramLogoIcon className="h-4 w-4" aria-hidden />
               {business.instagram.handle}
@@ -41,6 +41,9 @@ export function SiteFooter() {
                 </li>
               ))}
               <li>
+                <a href="#contact" className={footerLink}>Book or visit</a>
+              </li>
+              <li>
                 <Link href="/credits" className={footerLink}>
                   Image credits
                 </Link>
@@ -53,7 +56,7 @@ export function SiteFooter() {
             <h2 className={columnLabel}>Visit</h2>
             <address className="body-3 mt-4 flex flex-col gap-4 not-italic text-cream/80">
               <p className="flex gap-3">
-                <MapPinIcon className="mt-1 h-4 w-4 shrink-0 text-blush" aria-hidden />
+                <MapPinIcon className="mt-1 h-4 w-4 shrink-0 text-brass-light" aria-hidden />
                 <a
                   href={business.maps.directionsUrl}
                   target="_blank"
@@ -71,7 +74,7 @@ export function SiteFooter() {
                     href={`tel:${phone.tel}`}
                     className="inline-flex w-fit items-center gap-3 transition-colors duration-300 hover:text-cream"
                   >
-                    <PhoneIcon className="h-4 w-4 text-blush" aria-hidden />
+                    <PhoneIcon className="h-4 w-4 text-brass-light" aria-hidden />
                     {phone.label}
                   </a>
                 ))}

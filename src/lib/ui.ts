@@ -13,3 +13,11 @@ export const buttonSecondary = `${base} button-md border border-stone/30 bg-crea
 /** Inline text link with an underline that firms up on hover. */
 export const textLink =
   "inline-flex items-center gap-2 title-4 text-plum underline decoration-plum/30 underline-offset-4 transition-[text-decoration-color] duration-300 hover:decoration-plum";
+
+/** Matches the CSS theme for browser chrome and social images rendered outside CSS. */
+export const brandColors = {
+  paper: "#f5f0e7",
+  espresso: "#243f35",
+  stone: "#46483d",
+  bronze: "#775434",
+};
